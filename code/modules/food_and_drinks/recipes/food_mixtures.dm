@@ -1,4 +1,14 @@
 
+/datum/crafting_recipe/food/crafting_ui_data()
+	var/list/data = list()
+
+	if(ispath(result, /obj/item/food))
+		var/obj/item/food/item = result
+		data["foodtypes"] = bitfield_to_list(initial(item.foodtypes), FOOD_FLAGS)
+	data["nutriments"] = total_nutriment_factor
+
+	return data
+
 //////////////////////////////////////////FOOD MIXTURES////////////////////////////////////
 
 /datum/chemical_reaction/food
@@ -10,6 +20,15 @@
 	var/atom/resulting_food_path
 
 /datum/chemical_reaction/food/on_reaction(datum/reagents/holder, created_volume)
+	if(resulting_food_path)
+		var/atom/location = holder.my_atom.drop_location()
+		for(var/i in 1 to created_volume)
+			new resulting_food_path(location)
+
+	/// Typepath of food that is created on reaction
+	var/atom/resulting_food_path
+
+/datum/chemical_reaction/food/on_reaction(datum/reagents/holder, datum/equilibrium/reaction, created_volume)
 	if(resulting_food_path)
 		var/atom/location = holder.my_atom.drop_location()
 		for(var/i in 1 to created_volume)

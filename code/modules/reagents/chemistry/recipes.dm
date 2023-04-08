@@ -36,6 +36,12 @@
 	return TRUE
 
 /**
+ * Checks if this reaction can occur. Only is ran if required_other is set to TRUE.
+ */
+/datum/chemical_reaction/proc/pre_reaction_other_checks(datum/reagents/holder)
+	return TRUE
+
+/**
  * Shit that happens on reaction
  * Only procs at the START of a reaction
  * use reaction_step() for each step of a reaction

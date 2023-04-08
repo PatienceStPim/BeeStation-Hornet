@@ -170,34 +170,46 @@
 	var/list/recipe_lists = list(
 		GLOB.crafting_recipes,
 		GLOB.cooking_recipes,
+		GLOB.cooking_recipes,
 	)
 	var/list/atom_lists = list(
 		GLOB.crafting_recipes_atoms,
+		GLOB.cooking_recipes_atoms,
 		GLOB.cooking_recipes_atoms,
 	)
 
 	for(var/list_index in 1 to length(recipe_lists))
 		var/list/recipe_list = recipe_lists[list_index]
 		var/list/atom_list = atom_lists[list_index]
+	for(var/list_index in 1 to length(recipe_lists))
+		var/list/recipe_list = recipe_lists[list_index]
+		var/list/atom_list = atom_lists[list_index]
 		for(var/datum/crafting_recipe/recipe as anything in recipe_list)
 			// Result
+			atom_list |= recipe.result
 			atom_list |= recipe.result
 			// Ingredients
 			for(var/atom/req_atom as anything in recipe.reqs)
 				atom_list |= req_atom
+				atom_list |= req_atom
 			// Catalysts
 			for(var/atom/req_atom as anything in recipe.chem_catalysts)
+				atom_list |= req_atom
 				atom_list |= req_atom
 			// Reaction data - required container
 			if(recipe.reaction)
 				var/required_container = initial(recipe.reaction.required_container)
 				if(required_container)
 					atom_list |= required_container
+				if(required_container)
+					atom_list |= required_container
 			// Tools
 			for(var/atom/req_atom as anything in recipe.tool_paths)
 				atom_list |= req_atom
+				atom_list |= req_atom
 			// Machinery
 			for(var/atom/req_atom as anything in recipe.machinery)
+				atom_list |= req_atom
 				atom_list |= req_atom
 			// Structures
 			for(var/atom/req_atom as anything in recipe.structures)

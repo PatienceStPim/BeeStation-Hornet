@@ -40,6 +40,9 @@
 			if(!istype(reagent))
 				stack_trace("Invalid reagent found in [D] required_reagents: [reaction]")
 				continue
+			if(!istype(reagent))
+				stack_trace("Invalid reagent found in [D] required_reagents: [reaction]")
+				continue
 			reagents += list(list("name" = reagent.name, "id" = reagent.type))
 
 		for(var/product in D.results)
