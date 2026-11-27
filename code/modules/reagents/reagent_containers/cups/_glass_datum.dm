@@ -52,7 +52,6 @@ GLOBAL_LIST_INIT(glass_style_singletons, create_glass_styles())
 	/// Required - What EXACT type of reagent is needed for this style to be used
 	/// If not supplied, will be assumed to be an abstract type and will not be instantiated
 	var/datum/reagent/required_drink_type
-	var/datum/reagent/required_drink_type
 	/// Required - What EXACT type of atom is needed for this style to be used
 	/// If not supplied, will be assumed to be an abstract type and will not be instantiated
 	var/required_container_type

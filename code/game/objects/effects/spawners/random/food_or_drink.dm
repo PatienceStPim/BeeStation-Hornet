@@ -227,7 +227,7 @@
 	spawn_all_loot = TRUE
 	loot = list(
 		/obj/item/food/cakebatter,
-		/obj/item/flashlight/flare/candle,
+		/obj/item/flashlight/flare/torch,
 		/obj/item/reagent_containers/condiment/sugar,
 		/obj/item/reagent_containers/cup/bottle/caramel,
 	)

@@ -37,17 +37,17 @@
 		add_container(spawn_container)
 
 /datum/component/stove/RegisterWithParent()
-	RegisterSignal(parent, COMSIG_PARENT_ATTACKBY, PROC_REF(on_attackby))
+	RegisterSignal(parent, COMSIG_ATOM_ATTACKBY, PROC_REF(on_attackby))
 	RegisterSignal(parent, COMSIG_ATOM_ATTACK_HAND_SECONDARY, PROC_REF(on_attack_hand_secondary))
 	RegisterSignal(parent, COMSIG_ATOM_EXITED, PROC_REF(on_exited))
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(on_overlay_update))
 	RegisterSignal(parent, COMSIG_OBJ_DECONSTRUCT, PROC_REF(on_deconstructed))
-	RegisterSignal(parent, COMSIG_ATOM_REQUESTING_CONTEXT_FROM_ITEM, PROC_REF(on_requesting_context))
-	RegisterSignal(parent, COMSIG_PARENT_EXAMINE, PROC_REF(on_examine))
+	//RegisterSignal(parent, COMSIG_ATOM_REQUESTING_CONTEXT_FROM_ITEM, PROC_REF(on_requesting_context))
+	//RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
 	RegisterSignal(parent, COMSIG_MACHINERY_REFRESH_PARTS, PROC_REF(on_refresh_parts))
 
-	var/obj/machinery/real_parent = parent
-	real_parent.flags_1 |= HAS_CONTEXTUAL_SCREENTIPS_1
+	//var/obj/machinery/real_parent = parent
+	//real_parent.flags_1 |= HAS_CONTEXTUAL_SCREENTIPS_1
 
 /datum/component/stove/UnregisterFromParent()
 	if(!QDELING(parent))
@@ -60,10 +60,10 @@
 		COMSIG_ATOM_ATTACK_HAND_SECONDARY,
 		COMSIG_OBJ_DECONSTRUCT,
 		COMSIG_ATOM_EXITED,
-		COMSIG_ATOM_REQUESTING_CONTEXT_FROM_ITEM,
+		//COMSIG_ATOM_REQUESTING_CONTEXT_FROM_ITEM,
 		COMSIG_ATOM_UPDATE_OVERLAYS,
-		COMSIG_PARENT_ATTACKBY,
-		COMSIG_PARENT_EXAMINE,
+		COMSIG_ATOM_ATTACKBY,
+		COMSIG_ATOM_EXAMINE,
 		COMSIG_MACHINERY_REFRESH_PARTS,
 	))
 
@@ -162,21 +162,6 @@
 	overlays += light
 	overlays += emissive_appearance(real_parent.icon, "[real_parent.base_icon_state]_on_overlay", real_parent, alpha = real_parent.alpha)
 
-/datum/component/stove/proc/on_requesting_context(obj/machinery/source, list/context, obj/item/held_item)
-	SIGNAL_HANDLER
-
-	if(isnull(held_item))
-		context[SCREENTIP_CONTEXT_RMB] = "Turn [on ? "off":"on"] burner"
-		return CONTEXTUAL_SCREENTIP_SET
-
-	if(held_item.is_open_container())
-		context[SCREENTIP_CONTEXT_LMB] = "Place container"
-		return CONTEXTUAL_SCREENTIP_SET
-
-/datum/component/stove/proc/on_examine(obj/machinery/source, mob/user, list/examine_list)
-	SIGNAL_HANDLER
-
-	examine_list += span_notice("You can turn the stovetop burners [on ? "off" : "on"] with <i>right click</i>.")
 
 /datum/component/stove/proc/on_refresh_parts(obj/machinery/source)
 	SIGNAL_HANDLER
@@ -190,7 +175,7 @@
 /datum/component/stove/proc/add_container(obj/item/new_container, mob/user)
 	var/obj/real_parent = parent
 	real_parent.vis_contents += new_container
-	new_container.flags_1 |= IS_ONTOP_1
+	//new_container.flags_1 |= IS_ONTOP_1
 	new_container.vis_flags |= VIS_INHERIT_PLANE
 
 	container = new_container
@@ -198,16 +183,16 @@
 	container.pixel_y = container_y
 
 	update_smoke_type()
-	RegisterSignal(container.reagents, COMSIG_REAGENTS_TEMP_CHANGE, PROC_REF(update_smoke_type))
+	//RegisterSignal(container.reagents, COMSIG_REAGENTS_TEMP_CHANGE, PROC_REF(update_smoke_type))
 	real_parent.update_appearance(UPDATE_OVERLAYS)
 
 /datum/component/stove/proc/remove_container()
 	var/obj/real_parent = parent
-	container.flags_1 &= ~IS_ONTOP_1
+	//container.flags_1 &= ~IS_ONTOP_1
 	container.vis_flags &= ~VIS_INHERIT_PLANE
 	real_parent.vis_contents -= container
 
-	UnregisterSignal(container.reagents, COMSIG_REAGENTS_TEMP_CHANGE)
+	//UnregisterSignal(container.reagents, COMSIG_REAGENTS_TEMP_CHANGE)
 
 	container.pixel_x = container.base_pixel_x
 	container.pixel_y = container.base_pixel_y

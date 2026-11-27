@@ -34,7 +34,7 @@
 
 /datum/crafting_recipe/food/monkeysdelight
 	name = "Monkeys delight"
-	result = /obj/item/food/soup/monkeysdelight
+	result = /obj/item/food/bowled/monkeysdelight
 	reqs = list(
 		/datum/reagent/consumable/flour = 5,
 		/datum/reagent/consumable/sodiumchloride = 1,

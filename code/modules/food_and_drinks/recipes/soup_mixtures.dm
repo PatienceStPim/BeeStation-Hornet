@@ -5,12 +5,11 @@
 	name = "Soup"
 	chemical_flags = NONE
 	nutriment_factor = 12 * REAGENTS_METABOLISM // Slightly less to that of nutriment as soups will come with nutriments in tow
-	burning_temperature = 520
+	//burning_temperature = 520
 	default_container = /obj/item/reagent_containers/cup/bowl
 	glass_price = FOOD_PRICE_CHEAP
 	fallback_icon = 'icons/obj/food/soupsalad.dmi'
 	fallback_icon_state = "bowl"
-	restaurant_order = /datum/custom_order/reagent/soup
 
 /**
  * ## Soup base chemical reaction.
@@ -24,17 +23,12 @@
  */
 /datum/chemical_reaction/food/soup
 	required_temp = 450
-	optimal_temp = 480
-	overheat_temp = SOUP_BURN_TEMP
-	optimal_ph_min = 1
-	optimal_ph_max = 14
-	thermic_constant = 10
 	required_reagents = null
 	mob_react = FALSE
 	required_other = TRUE
 	required_container = /obj/item/reagent_containers/cup/soup_pot
 	mix_message = "You smell something good coming from the steaming pot of soup."
-	reaction_tags = REACTION_TAG_FOOD | REACTION_TAG_EASY
+	reaction_tags = REACTION_TAG_FOOD
 
 	// General soup guideline:
 	// - Soups should produce 60-90 units (3-4 servings)
@@ -80,7 +74,7 @@
 			return FALSE
 	return TRUE
 
-/datum/chemical_reaction/food/soup/on_reaction(datum/reagents/holder, datum/equilibrium/reaction, created_volume)
+/datum/chemical_reaction/food/soup/on_reaction(datum/reagents/holder, created_volume)
 	if(!length(required_ingredients))
 		return
 
@@ -103,7 +97,7 @@
 
 	testing("Soup reaction started of type [type]! [length(pot.added_ingredients)] inside.")
 
-/datum/chemical_reaction/food/soup/reaction_step(datum/reagents/holder, datum/equilibrium/reaction, delta_t, delta_ph, step_reaction_vol)
+/datum/chemical_reaction/food/soup/reaction_step(datum/reagents/holder, step_reaction_vol)
 	if(!length(required_ingredients))
 		return
 
@@ -121,7 +115,7 @@
 	// If it is still correct it will restart shortly.
 	if(num_current_ingredients < num_cached_ingredients)
 		testing("Soup reaction ended due to losing ingredients.")
-		return END_REACTION
+		//return END_REACTION
 
 	// An ingredient was added mid mix.
 	// Throw it in the ingredients list
@@ -138,7 +132,7 @@
 		// An ingredient has gone missing, stop the reaction
 		if(QDELETED(ingredient) || ingredient.loc != holder.my_atom)
 			testing("Soup reaction ended due to having an invalid ingredient present.")
-			return END_REACTION
+			//eturn END_REACTION
 
 		// Don't add any more reagents if we've boiled over
 		if(reaction.data["boiled_over"])
@@ -152,7 +146,7 @@
 			boil_over(holder)
 			reaction.data["boiled_over"] = TRUE
 
-/datum/chemical_reaction/food/soup/reaction_finish(datum/reagents/holder, datum/equilibrium/reaction, react_vol)
+/datum/chemical_reaction/food/soup/reaction_finish(datum/reagents/holder, react_vol)
 	. = ..()
 	var/obj/item/reagent_containers/cup/soup_pot/pot = holder.my_atom
 	if(!istype(pot))
@@ -204,10 +198,10 @@
 	var/turf/below_pot = get_turf(pot)
 	below_pot.visible_message(span_warning("[pot] starts to boil over!"))
 	// Create a spread of dirty foam
-	var/datum/effect_system/fluid_spread/foam/dirty/soup_mess = new()
-	soup_mess.reagent_scale = 0.1 // (Just a little)
-	soup_mess.set_up(range = 1, holder = pot, location = below_pot, carry = holder, stop_reactions = TRUE)
-	soup_mess.start()
+	//var/datum/effect_system/fluid_spread/foam/dirty/soup_mess = new()
+	//soup_mess.reagent_scale = 0.1 // (Just a little)
+	//soup_mess.set_up(range = 1, holder = pot, location = below_pot, carry = holder, stop_reactions = TRUE)
+	//soup_mess.start()
 	// Loses a bit from the foam
 	for(var/datum/reagent/reagent as anything in holder.reagent_list)
 		reagent.volume = round(reagent.volume * 0.9, 0.05)
@@ -262,9 +256,9 @@
 /// or you simply aren't following a recipe. So it'll just combine
 /datum/chemical_reaction/food/soup/custom
 	required_temp = SOUP_BURN_TEMP + 40 // Only done if it's been burning for a little bit
-	optimal_temp = SOUP_BURN_TEMP + 50
-	overheat_temp = SOUP_BURN_TEMP + 60
-	thermic_constant = 0
+	//optimal_temp = SOUP_BURN_TEMP + 50
+	//overheat_temp = SOUP_BURN_TEMP + 60
+	//thermic_constant = 0
 	mix_message = span_warning("You smell something gross coming from the pot of soup.")
 	required_reagents = list(/datum/reagent/water = 30)
 	results = list(/datum/reagent/water = 10)
@@ -275,8 +269,8 @@
 	var/obj/item/reagent_containers/cup/soup_pot/pot = holder.my_atom
 	if(!istype(pot))
 		return FALSE // Not a pot
-	if(holder.is_reacting)
-		return FALSE // Another soup is being made
+	//if(holder.is_reacting)
+		//return FALSE // Another soup is being made
 	if(length(pot.added_ingredients) <= 3)
 		return FALSE // Not a lot here to go off of
 	return TRUE
@@ -505,7 +499,7 @@
 /datum/chemical_reaction/food/soup/chili_sin_carne
 	required_reagents = list(
 		/datum/reagent/water = 40,
-		/datum/reagent/consumable/salt = 5,
+		/datum/reagent/consumable/sodiumchloride = 5,
 	)
 	required_ingredients = list(
 		/obj/item/food/grown/chili = 1,
@@ -561,7 +555,7 @@
 	required_reagents = list(/datum/reagent/water = 50)
 	required_ingredients = list(
 		/obj/item/food/grown/tomato = 2,
-		/obj/item/organ/internal/eyes = 1,
+		/obj/item/organ/eyes = 1,
 	)
 	results = list(
 		/datum/reagent/consumable/nutriment/soup/eyeball = 20,
@@ -570,7 +564,7 @@
 		/datum/reagent/consumable/nutriment = 2,
 		/datum/reagent/consumable/nutriment/protein = 6,
 		/datum/reagent/consumable/tomatojuice = 6,
-		/datum/reagent/consumable/liquidgibs = 6,
+		/datum/reagent/liquidgibs = 6,
 	)
 	percentage_of_nutriment_converted = 0.1
 
@@ -672,7 +666,6 @@
 	name = "Clown's Tears"
 	description = "The sorrow and melancholy of a thousand bereaved clowns, forever denied their Honkmechs."
 	nutriment_factor = 5 * REAGENTS_METABOLISM
-	ph = 9.2
 	data = list("a bad joke" = 1, "mournful honking" = 1)
 	color = "#EEF442"
 
@@ -737,7 +730,7 @@
 		/datum/reagent/toxin/slimejelly,
 	)
 
-/datum/chemical_reaction/food/soup/mysterysoup/reaction_finish(datum/reagents/holder, datum/equilibrium/reaction, react_vol)
+/datum/chemical_reaction/food/soup/mysterysoup/reaction_finish(datum/reagents/holder, react_vol)
 	. = ..()
 	holder.add_reagent(pick(extra_reagent_types), 10)
 
@@ -761,7 +754,7 @@
 	required_reagents = list(
 		/datum/reagent/water = 25,
 		/datum/reagent/consumable/flour = 5,
-		/datum/reagent/consumable/salt = 5,
+		/datum/reagent/consumable/sodiumchloride = 5,
 		/datum/reagent/consumable/blackpepper = 5,
 	)
 	required_ingredients = list(
@@ -771,7 +764,7 @@
 	results = list(
 		/datum/reagent/consumable/nutriment/soup/monkey = 30,
 		/datum/reagent/consumable/nutriment = 12,
-		/datum/reagent/consumable/salt = 4,
+		/datum/reagent/consumable/sodiumchloride = 4,
 		/datum/reagent/consumable/blackpepper = 4,
 	)
 
@@ -1024,7 +1017,7 @@
 /datum/chemical_reaction/food/soup/electron
 	required_reagents = list(
 		/datum/reagent/water = 45,
-		/datum/reagent/consumable/salt = 5,
+		/datum/reagent/consumable/sodiumchloride = 5,
 	)
 	required_ingredients = list(
 		/obj/item/food/grown/mushroom/jupitercup = 1,
@@ -1033,33 +1026,9 @@
 		/datum/reagent/consumable/nutriment/soup/electrons = 30,
 		// Jupiter cups obviously contain a fair amount of LE naturally,
 		// but to make it "worthwhile" for Ethereals to eat we add a bit extra
-		/datum/reagent/consumable/liquidelectricity/enriched = 10,
+		/datum/reagent/consumable/liquidelectricity = 10,
 	)
 	percentage_of_nutriment_converted = 0.10
-
-// Pea Soup
-/datum/reagent/consumable/nutriment/soup/pea
-	name = "Pea Soup"
-	description = "A humble split pea soup."
-	data = list("creamy peas" = 2, "parsnip" = 1)
-	color = "#9D7B20"
-
-/datum/glass_style/has_foodtype/soup/pea
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/pea
-	icon_state = "peasoup"
-	drink_type = VEGETABLES
-
-/datum/chemical_reaction/food/soup/peasoup
-	required_reagents = list(/datum/reagent/water = 50)
-	required_ingredients = list(
-		/obj/item/food/grown/peas = 2,
-		/obj/item/food/grown/parsnip = 1,
-		/obj/item/food/grown/carrot = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/pea = 30,
-		/datum/reagent/water = 10,
-	)
 
 // Indian curry
 /datum/reagent/consumable/nutriment/soup/indian_curry
@@ -1157,7 +1126,7 @@
 /datum/glass_style/has_foodtype/soup/cullen_skink
 	required_drink_type = /datum/reagent/consumable/nutriment/soup/cullen_skink
 	icon_state = "cullen_skink"
-	drink_type = VEGETABLES | SEAFOOD | DAIRY
+	drink_type = VEGETABLES | DAIRY
 
 /datum/chemical_reaction/food/soup/cullen_skink
 	required_reagents = list(
@@ -1235,486 +1204,3 @@
 		/datum/reagent/consumable/nutriment = 2,
 	)
 
-// Lizard stuff
-
-// Atrakor Dumpling soup
-/datum/reagent/consumable/nutriment/soup/atrakor_dumplings
-	name = "\improper Atrakor dumpling soup"
-	description = "A bowl of rich, meaty dumpling soup, traditionally served during the festival of Atrakor's Might on Tizira. The dumplings are shaped like the Night Sky Lord himself."
-	data = list("bone broth" = 1, "onion" = 1, "potato" = 1)
-	color = "#7B453B"
-
-/datum/glass_style/has_foodtype/soup/atrakor_dumplings
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/atrakor_dumplings
-	icon = 'icons/obj/food/lizard.dmi'
-	icon_state = "atrakor_dumplings"
-	drink_type = MEAT | VEGETABLES | NUTS
-
-/datum/chemical_reaction/food/soup/atrakor_dumplings
-	required_reagents = list(
-		/datum/reagent/water = 40,
-		/datum/reagent/consumable/soysauce = 10,
-	)
-	required_ingredients = list(
-		/obj/item/food/meat/rawcutlet = 2,
-		/obj/item/food/grown/onion = 1,
-		/obj/item/food/lizard_dumplings = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/atrakor_dumplings = 30,
-		/datum/reagent/water = 10,
-	)
-	ingredient_reagent_multiplier = 0.5
-	percentage_of_nutriment_converted = 0.2
-
-// Meatball Soup, but lizard-like
-/datum/reagent/consumable/nutriment/soup/meatball_noodles
-	name = "Meatball Noodle Soup"
-	description = "A hearty noodle soup made from meatballs and nizaya in a rich broth. Commonly topped with a handful of chopped nuts."
-	data = list("bone broth" = 1, "meat" = 1, "gnocchi" = 1, "peanuts" = 1)
-	color = "#915145"
-
-/datum/glass_style/has_foodtype/soup/meatball_noodles
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/meatball_noodles
-	icon = 'icons/obj/food/lizard.dmi'
-	icon_state = "meatball_noodles"
-	drink_type = MEAT | VEGETABLES | NUTS
-
-/datum/chemical_reaction/food/soup/meatball_noodles
-	required_reagents = list(/datum/reagent/water = 50)
-	required_ingredients = list(
-		/obj/item/food/meat/rawcutlet = 2,
-		/obj/item/food/grown/onion = 1,
-		/obj/item/food/spaghetti/nizaya = 1,
-		/obj/item/food/meatball = 2,
-		/obj/item/food/grown/peanut = 1
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/meatball_noodles = 30,
-		/datum/reagent/water = 10,
-	)
-	ingredient_reagent_multiplier = 0.5
-	percentage_of_nutriment_converted = 0.1
-
-// Black Broth
-/datum/reagent/consumable/nutriment/soup/black_broth
-	name = "\improper Tiziran black broth"
-	description = "A bowl of sausage, onion, blood and vinegar, served ice cold. Every bit as rough as it sounds."
-	data = list("vinegar" = 1, "iron" = 1)
-	color = "#340010"
-
-/datum/glass_style/has_foodtype/soup/black_broth
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/black_broth
-	icon = 'icons/obj/food/lizard.dmi'
-	icon_state = "black_broth"
-	drink_type = MEAT | VEGETABLES | GORE
-
-/datum/chemical_reaction/food/soup/black_broth
-	required_reagents = list(
-		/datum/reagent/water = 40,
-		/datum/reagent/consumable/vinegar = 8,
-		/datum/reagent/blood = 8,
-		/datum/reagent/consumable/ice = 4,
-	)
-	required_ingredients = list(
-		/obj/item/food/tiziran_sausage = 1,
-		/obj/item/food/grown/onion = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/black_broth = 30,
-		/datum/reagent/blood = 8,
-		/datum/reagent/consumable/liquidgibs = 7,
-		/datum/reagent/consumable/vinegar = 5,
-	)
-	ingredient_reagent_multiplier = 0.5
-	percentage_of_nutriment_converted = 0.1
-
-// Jellyfish Stew
-/datum/reagent/consumable/nutriment/soup/jellyfish
-	name = "Jellyfish Stew"
-	description = "A slimy bowl of jellyfish stew. It jiggles if you shake it."
-	data = list("slime" = 1)
-	color = "#3FAA7E"
-
-/datum/glass_style/has_foodtype/soup/jellyfish
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/jellyfish
-	icon = 'icons/obj/food/lizard.dmi'
-	icon_state = "jellyfish_stew"
-	drink_type = MEAT | VEGETABLES | GORE
-
-/datum/chemical_reaction/food/soup/jellyfish_stew
-	required_reagents = list(/datum/reagent/water = 50)
-	required_ingredients = list(
-		/obj/item/food/canned/jellyfish = 1,
-		/obj/item/food/grown/soybeans = 1,
-		/obj/item/food/grown/redbeet = 1,
-		/obj/item/food/grown/potato = 1
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/jellyfish = 30,
-		/datum/reagent/water = 5,
-	)
-
-// Rootbread Soup
-/datum/reagent/consumable/nutriment/soup/rootbread
-	name = "Rootbread Soup"
-	description = "A big bowl of spicy, savoury soup made with rootbread. Heavily seasoned, and very tasty."
-	data = list("bread" = 1, "egg" = 1, "chili" = 1, "garlic" = 1)
-	color = "#AC3232"
-
-/datum/glass_style/has_foodtype/soup/rootbread
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/rootbread
-	icon = 'icons/obj/food/lizard.dmi'
-	icon_state = "rootbread_soup"
-	drink_type = MEAT | VEGETABLES
-
-/datum/chemical_reaction/food/soup/rootbread_soup
-	required_reagents = list(/datum/reagent/water = 50)
-	required_ingredients = list(
-		/obj/item/food/breadslice/root = 2,
-		/obj/item/food/grown/garlic = 1,
-		/obj/item/food/grown/chili = 1,
-		/obj/item/food/egg = 1
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/rootbread = 30,
-		/datum/reagent/consumable/nutriment/protein = 8,
-	)
-	percentage_of_nutriment_converted = 0.2
-
-// Moth stuff
-
-// Cotton Soup
-/datum/reagent/consumable/nutriment/soup/cottonball
-	name = "Flöfrölenmæsch" //flöf = cotton, rölen = ball, mæsch = soup
-	description = "A soup made from raw cotton in a flavourful vegetable broth. Enjoyed only by moths and the criminally tasteless."
-	data = list("cotton" = 1, "broth" = 1)
-	color = "#E6A625"
-
-/datum/glass_style/has_foodtype/soup/cottonball
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/cottonball
-	name = "flöfrölenmæsch"
-	icon = 'icons/obj/food/moth.dmi'
-	icon_state = "moth_cotton_soup"
-	drink_type = VEGETABLES | CLOTH
-
-/datum/chemical_reaction/food/soup/cottonball
-	required_reagents = list(/datum/reagent/water = 50)
-	required_ingredients = list(
-		/obj/item/grown/cotton = 1, // Why are you buying clothes at the soup store?!
-		/obj/item/food/grown/onion = 1,
-		/obj/item/food/grown/carrot = 1,
-		/obj/item/food/grown/eggplant = 1,
-		/obj/item/food/oven_baked_corn = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/cottonball = 30,
-	)
-	ingredient_reagent_multiplier = 0.5
-	percentage_of_nutriment_converted = 0.1 // Cotton has no nutrition
-
-// Cheese Soup
-/datum/reagent/consumable/nutriment/soup/cheese
-	name = "Ælosterrmæsch" //ælo = cheese, sterr = melt, mæsch = soup
-	description = "A simple and filling soup made from homemade cheese and sweet potato. \
-		The curds provide texture while the whey provides volume- and they both provide deliciousness!"
-	data = list("cheese" = 1, "cream" = 1, "sweet potato" = 1)
-	color = "#F3CE3A"
-
-/datum/glass_style/has_foodtype/soup/cheese
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/cheese
-	name = "ælosterrmæsch"
-	icon = 'icons/obj/food/moth.dmi'
-	icon_state = "moth_cheese_soup"
-	drink_type = DAIRY | GRAIN
-
-/datum/chemical_reaction/food/soup/cheese
-	required_reagents = list(
-		/datum/reagent/water = 30,
-		/datum/reagent/consumable/flour = 10,
-		/datum/reagent/consumable/milk = 10,
-	)
-	required_ingredients = list(
-		/obj/item/food/cheese/wedge = 2,
-		/obj/item/food/butter = 1,
-		/obj/item/food/grown/potato/sweet = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/cheese = 30,
-		/datum/reagent/consumable/nutriment/protein = 8,
-		/datum/reagent/consumable/milk = 2,
-	)
-
-// Seed Soup
-/datum/reagent/consumable/nutriment/soup/seed
-	name = "Misklmæsch" //miskl = seed, mæsch = soup
-	description = "A seed based soup, made by germinating seeds and then boiling them. \
-		Produces a particularly bitter broth which is usually balanced by the addition of vinegar."
-	data = list("bitterness" = 1, "sourness" = 1)
-	color = "#4F6F31"
-
-/datum/glass_style/has_foodtype/soup/seed
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/seed
-	name = "misklmæsch"
-	icon = 'icons/obj/food/moth.dmi'
-	icon_state = "moth_seed_soup"
-	drink_type = VEGETABLES
-
-/datum/chemical_reaction/food/soup/seed
-	required_reagents = list(
-		/datum/reagent/water = 40,
-		/datum/reagent/consumable/vinegar = 10,
-	)
-	required_ingredients = list(
-		/obj/item/seeds/sunflower = 1,
-		/obj/item/seeds/poppy/lily = 1,
-		/obj/item/seeds/ambrosia = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/seed = 30,
-		/datum/reagent/consumable/nutriment/vitamin = 13,
-		/datum/reagent/consumable/nutriment = 12,
-		/datum/reagent/consumable/vinegar = 8,
-		/datum/reagent/water = 7,
-	)
-
-// Bean Soup
-/datum/reagent/consumable/nutriment/soup/beans
-	name = "Prickeldröndolhaskl" //prickeld = spicy, röndol = bean, haskl = stew
-	description = "A spicy bean stew with lots of veggies, commonly served aboard the fleet as a filling and satisfying meal with rice or bread."
-	data = list("beans" = 1, "cabbage" = 1, "spicy sauce" = 1)
-	color = "#DF7126"
-
-/datum/glass_style/has_foodtype/soup/beans
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/beans
-	name = "prickeldröndolhaskl"
-	icon = 'icons/obj/food/moth.dmi'
-	icon_state = "moth_bean_stew"
-	drink_type = VEGETABLES
-
-/datum/chemical_reaction/food/soup/beans
-	required_reagents = list(/datum/reagent/water = 50)
-	required_ingredients = list(
-		/obj/item/food/canned/beans = 1,
-		/obj/item/food/grown/cabbage = 1,
-		/obj/item/food/grown/tomato = 1,
-		/obj/item/food/grown/onion = 1,
-		/obj/item/food/grown/chili = 1,
-		/obj/item/food/oven_baked_corn = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/beans = 30,
-		/datum/reagent/consumable/nutriment/protein = 10,
-		/datum/reagent/water = 10,
-	)
-	ingredient_reagent_multiplier = 0.5
-	percentage_of_nutriment_converted = 0.1
-
-// Oat Soup, but not oatmeal
-/datum/reagent/consumable/nutriment/soup/moth_oats
-	name = "Häfmisklhaskl" //häfmiskl = oat (häf from German hafer meaning oat, miskl meaning seed), haskl = stew
-	description = "A spicy bean stew with lots of veggies, commonly served aboard the fleet as a filling and satisfying meal with rice or bread."
-	data = list("oats" = 1, "sweet potato" = 1, "carrot" = 1, "parsnip" = 1, "pumpkin" = 1)
-	color = "#CAA94E"
-
-/datum/glass_style/has_foodtype/soup/moth_oats
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/moth_oats
-	name = "häfmisklhaskl"
-	icon = 'icons/obj/food/moth.dmi'
-	icon_state = "moth_oat_stew"
-	drink_type = VEGETABLES | GRAIN
-
-/datum/chemical_reaction/food/soup/moth_oats
-	required_reagents = list(/datum/reagent/water = 50)
-	required_ingredients = list(
-		/obj/item/food/grown/oat = 1,
-		/obj/item/food/grown/potato/sweet = 1,
-		/obj/item/food/grown/parsnip = 1,
-		/obj/item/food/grown/carrot = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/moth_oats = 30,
-	)
-	percentage_of_nutriment_converted = 0.1
-
-// Fire Soup
-/datum/reagent/consumable/nutriment/soup/fire_soup
-	name = "Tömpröttkrakklmæsch" //tömprött = heart (tömp = thump, rött = muscle), krakkl = fire, mæsch = soup
-	description = "Tömpröttkrakklmæsch, or heartburn soup, is a cold soup dish that originated amongst the jungle moths, \
-		and is named for two things- its rosy pink colour, and its scorchingly hot chili heat."
-	data = list("love" = 1, "hate" = 1)
-	color = "#FBA8F3"
-
-/datum/glass_style/has_foodtype/soup/fire_soup
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/fire_soup
-	name = "tömpröttkrakklmæsch"
-	icon = 'icons/obj/food/moth.dmi'
-	icon_state = "moth_fire_soup"
-	drink_type = VEGETABLES | DAIRY
-
-/datum/chemical_reaction/food/soup/fire_soup
-	required_reagents = list(
-		/datum/reagent/water = 30,
-		/datum/reagent/consumable/yoghurt = 15,
-		/datum/reagent/consumable/vinegar = 5,
-	)
-	required_ingredients = list(
-		/obj/item/food/grown/ghost_chili = 1,
-		/obj/item/food/tofu = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/fire_soup = 30,
-		/datum/reagent/consumable/nutriment/protein = 8,
-		/datum/reagent/consumable/vinegar = 2,
-	)
-	ingredient_reagent_multiplier = 0.33 // Chilis have a TON of capsaicin naturally
-	percentage_of_nutriment_converted = 0
-
-// Rice Porridge (Soup-ish)
-/datum/reagent/consumable/nutriment/soup/rice_porridge
-	name = "Rice Porridge"
-	description = "A plate of rice porridge. It's mostly flavourless, but it does fill a spot. \
-		To the Chinese it's congee, and moths call it höllflöfmisklsløsk." //höllflöfmiskl = rice (höllflöf = cloud, miskl = seed), sløsk = porridge
-	data = list("nothing" = 1)
-	color = "#EDE3E3"
-
-/datum/glass_style/has_foodtype/soup/rice_porridge
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/rice_porridge
-	name = "rice porridge"
-	icon = 'icons/obj/food/moth.dmi'
-	icon_state = "rice_porridge"
-	drink_type = GRAIN
-
-/datum/chemical_reaction/food/soup/rice_porridge
-	required_reagents = list(
-		/datum/reagent/water = 30,
-		/datum/reagent/consumable/salt = 5,
-	)
-	required_ingredients = list(
-		/obj/item/food/boiledrice = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/rice_porridge = 20,
-		/datum/reagent/consumable/salt = 5,
-	)
-	percentage_of_nutriment_converted = 0.15
-
-// Cornmeal Porridge (Soup-ish)
-// Also, pretty much just a normal chemical reaction. Used in other stuff
-/datum/reagent/consumable/nutriment/soup/cornmeal_porridge
-	name = "Cornmeal Porridge"
-	description = "A plate of cornmeal porridge. It's more flavourful than most porridges, and makes a good base for other flavours, too."
-	data = list("cornmeal" = 1)
-	color = "#ECDA7B"
-
-/datum/glass_style/has_foodtype/soup/cornmeal_porridge
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/cornmeal_porridge
-	name = "cornmeal porridge"
-	icon = 'icons/obj/food/moth.dmi'
-	icon_state = "cornmeal_porridge"
-	drink_type = GRAIN
-
-/datum/chemical_reaction/food/soup/cornmeal_porridge
-	required_other = FALSE
-	required_reagents = list(
-		/datum/reagent/consumable/cornmeal = 20,
-		/datum/reagent/water = 20,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/cornmeal_porridge = 20,
-	)
-
-// Cheese Porridge (Soup-ish)
-/datum/reagent/consumable/nutriment/soup/cheese_porridge
-	name = "Cheesy Porridge" //milk, polenta, firm cheese, curd cheese, butter
-	description = "A rich and creamy bowl of cheesy cornmeal porridge."
-	data = list("cornmeal" = 1, "cheese" = 1, "more cheese" = 1, "lots of cheese" = 1)
-	color = "#F0DD5A"
-
-/datum/glass_style/has_foodtype/soup/cheese_porridge
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/cheese_porridge
-	name = "cheesy porridge"
-	icon = 'icons/obj/food/moth.dmi'
-	icon_state = "cheesy_porridge"
-	drink_type = DAIRY | GRAIN
-
-/datum/chemical_reaction/food/soup/cheese_porridge
-	required_reagents = list(
-		/datum/reagent/consumable/milk = 5,
-		/datum/reagent/consumable/nutriment/soup/cornmeal_porridge = 20,
-		/datum/reagent/water = 20,
-	)
-	required_ingredients = list(
-		/obj/item/food/cheese/firm_cheese_slice = 1,
-		/obj/item/food/cheese/curd_cheese = 1,
-		/obj/item/food/butter = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/cheese_porridge = 30,
-		/datum/reagent/consumable/nutriment/vitamin = 8,
-		/datum/reagent/consumable/nutriment/protein = 4,
-	)
-
-// Rice Porridge again but with Toechtause
-/datum/reagent/consumable/nutriment/soup/toechtauese_rice_porridge
-	name = "Töchtaüse Rice Porridge"
-	description = "Commonly served aboard the mothic fleet, rice porridge with töchtaüse syrup is more palatable than the regular stuff, if even just because it's spicier than normal."
-	data = list("sugar" = 1, "spice" = 1)
-	color = "#D8CFCC"
-
-/datum/glass_style/has_foodtype/soup/toechtauese_rice_porridge
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/toechtauese_rice_porridge
-	name = "töchtaüse rice porridge"
-	icon = 'icons/obj/food/moth.dmi'
-	icon_state = "toechtauese_rice_porridge"
-	drink_type = GRAIN | VEGETABLES
-
-/datum/chemical_reaction/food/soup/toechtauese_rice_porridge
-	required_reagents = list(
-		/datum/reagent/consumable/nutriment/soup/rice_porridge = 20,
-		/datum/reagent/consumable/toechtauese_syrup = 10,
-		/datum/reagent/water = 10,
-	)
-	required_ingredients = list(
-		/obj/item/food/grown/chili = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/toechtauese_rice_porridge = 30,
-		/datum/reagent/consumable/nutriment/protein = 6,
-		/datum/reagent/consumable/nutriment/vitamin = 6,
-		/datum/reagent/consumable/toechtauese_syrup = 6,
-	)
-
-// Red Porridge
-/datum/reagent/consumable/nutriment/soup/red_porridge
-	name = "Eltsløsk ül a priktæolk" //eltsløsk = red porridge, ül a = with, prikt = sour, æolk = cream
-	description = "Red porridge with yoghurt. The name and vegetable ingredients obscure the sweet nature of the dish, which is commonly served as a dessert aboard the fleet."
-	data = list("sweet beets" = 1, "sugar" = 1, "sweetened yoghurt" = 1)
-	color = "#FF858B"
-
-/datum/glass_style/has_foodtype/soup/red_porridge
-	required_drink_type = /datum/reagent/consumable/nutriment/soup/red_porridge
-	name = "eltsløsk ül a priktæolk"
-	icon = 'icons/obj/food/moth.dmi'
-	icon_state = "red_porridge"
-	drink_type = VEGETABLES | SUGAR | DAIRY
-
-/datum/chemical_reaction/food/soup/red_porridge
-	required_temp = WATER_BOILING_POINT
-	optimal_temp = 400
-	overheat_temp = 415 // Caramel forms
-	thermic_constant = 0
-	required_reagents = list(
-		/datum/reagent/consumable/vanilla = 10,
-		/datum/reagent/consumable/yoghurt = 20,
-		/datum/reagent/consumable/sugar = 10,
-	)
-	required_ingredients = list(
-		/obj/item/food/grown/redbeet = 1,
-	)
-	results = list(
-		/datum/reagent/consumable/nutriment/soup/red_porridge = 24,
-		/datum/reagent/consumable/nutriment/protein = 8,
-		/datum/reagent/consumable/sugar = 8,
-	)
-	percentage_of_nutriment_converted = 0.1

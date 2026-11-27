@@ -34,11 +34,11 @@
 	volume = 200
 	possible_transfer_amounts = list(20, 50, 100, 200)
 	amount_per_transfer_from_this = 50
-	amount_list_position = 2
-	reagent_flags = REFILLABLE | DRAINABLE
+	//amount_list_position = 2
+	//reagent_flags = REFILLABLE | DRAINABLE
 	custom_materials = list(/datum/material/iron = 5000)
 	w_class = WEIGHT_CLASS_BULKY
-	custom_price = PAYCHECK_LOWER * 8
+	custom_price = 10
 	fill_icon_thresholds = null
 
 	/// Max number of ingredients we can add
@@ -48,18 +48,18 @@
 
 /obj/item/reagent_containers/cup/soup_pot/Initialize(mapload, vol)
 	. = ..()
-	RegisterSignal(reagents, COMSIG_REAGENTS_CLEAR_REAGENTS, PROC_REF(on_reagents_cleared))
+	//RegisterSignal(reagents, COMSIG_REAGENTS_CLEAR_REAGENTS, PROC_REF(on_reagents_cleared))
 	RegisterSignal(src, COMSIG_PARENT_REAGENT_EXAMINE, PROC_REF(reagent_special_examine))
-	register_context()
+	//register_context()
 
-/obj/item/reagent_containers/cup/soup_pot/add_context(atom/source, list/context, obj/item/held_item, mob/user)
-	if(isnull(held_item))
-		context[SCREENTIP_CONTEXT_RMB] = "Remove ingredient"
-		return CONTEXTUAL_SCREENTIP_SET
+//obj/item/reagent_containers/cup/soup_pot/add_context(atom/source, list/context, obj/item/held_item, mob/user)
+	//if(isnull(held_item))
+		//context[SCREENTIP_CONTEXT_RMB] = "Remove ingredient"
+		//return CONTEXTUAL_SCREENTIP_SET
 
-	else if(can_add_ingredient(held_item))
-		context[SCREENTIP_CONTEXT_LMB] = "Add ingredient"
-		return CONTEXTUAL_SCREENTIP_SET
+	//else if(can_add_ingredient(held_item))
+		//context[SCREENTIP_CONTEXT_LMB] = "Add ingredient"
+		//return CONTEXTUAL_SCREENTIP_SET
 
 	return NONE
 
@@ -107,8 +107,8 @@
 	else
 		examine_list += "Nothing."
 
-	if(reagents.is_reacting)
-		examine_list += span_warning("It is currently mixing!")
+	//if(reagents.is_reacting)
+		//examine_list += span_warning("It is currently mixing!")
 
 	return STOP_GENERIC_REAGENT_EXAMINE
 

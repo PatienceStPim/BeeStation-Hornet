@@ -167,10 +167,10 @@
 	initial_reagent_flags = OPENCONTAINER
 	custom_materials = list(/datum/material/glass = 500)
 	w_class = WEIGHT_CLASS_NORMAL
-	custom_price = PAYCHECK_CREW * 0.6
+	custom_price = 10
 	fill_icon_thresholds = list(0)
 	fill_icon_state = "fullbowl"
-	fill_icon = 'icons/obj/food/soupsalad.dmi'
+	label_icon = 'icons/obj/food/soupsalad.dmi'
 
 	volume = SOUP_SERVING_SIZE + 5
 	gulp_size = 3

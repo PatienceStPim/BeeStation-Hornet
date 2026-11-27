@@ -74,7 +74,7 @@
 	attack_verb_continuous = list("whacks", "spoons", "taps")
 	armor_type = /datum/armor/kitchen_spoon
 	custom_materials = list(/datum/material/iron=80)
-	custom_price = PAYCHECK_LOWER * 2
+	custom_price = 10
 	tool_behaviour = TOOL_MINING
 	toolspeed = 25 // Literally 25 times worse than the base pickaxe
 
@@ -83,17 +83,6 @@
 /obj/item/kitchen/spoon/Initialize(mapload)
 	. = ..()
 	create_reagents(5, INJECTABLE|OPENCONTAINER|DUNKABLE)
-	register_item_context()
-
-/obj/item/kitchen/spoon/add_item_context(obj/item/source, list/context, atom/target, mob/living/user)
-	if(target.is_open_container())
-		context[SCREENTIP_CONTEXT_LMB] = "Empty spoonful"
-		context[SCREENTIP_CONTEXT_RMB] = "Grab spoonful"
-		return CONTEXTUAL_SCREENTIP_SET
-	if(isliving(target))
-		context[SCREENTIP_CONTEXT_LMB] = target == user ? "[spoon_sip_size >= reagents.maximum_volume ? "Swallow" : "Taste"] spoonful" : "Give spoonful"
-		return CONTEXTUAL_SCREENTIP_SET
-	return NONE
 
 /obj/item/kitchen/spoon/update_overlays()
 	. = ..()
@@ -127,7 +116,7 @@
 		)
 
 	playsound(target_mob, 'sound/items/drink.ogg', rand(10,50), vary = TRUE)
-	reagents.trans_to(target_mob, spoon_sip_size, methods = INGEST)
+	reagents.trans_to(target_mob, spoon_sip_size)
 	return TRUE
 
 /obj/item/kitchen/spoon/pre_attack(atom/attacked_atom, mob/living/user, params)
@@ -176,7 +165,7 @@
 	force = 0
 	custom_materials = list(/datum/material/plastic=120)
 	toolspeed = 75 // The plastic spoon takes 5 minutes to dig through a single mineral turf... It's one, continuous, breakable, do_after...
-	custom_price = PAYCHECK_LOWER * 1
+	custom_price = 5
 
 /datum/armor/kitchen_spoon
 	fire = 50
@@ -184,7 +173,7 @@
 
 /obj/item/kitchen/spoon/plastic/Initialize(mapload)
 	. = ..()
-	AddElement(/datum/element/easily_fragmented, PLASTIC_BREAK_PROBABILITY)
+	//AddElement(/datum/element/easily_fragmented, PLASTIC_BREAK_PROBABILITY)
 
 /obj/item/kitchen/spoon/soup_ladle
 	name = "ladle"
@@ -192,14 +181,14 @@
 	icon_state = "ladle"
 	base_icon_state = "ladle"
 	inhand_icon_state = "spoon"
-	custom_price = PAYCHECK_LOWER * 4
+	custom_price = 20
 	spoon_sip_size = 3 // just a taste
 
 /obj/item/kitchen/spoon/soup_ladle/Initialize(mapload)
 	. = ..()
 	create_reagents(SOUP_SERVING_SIZE + 5, INJECTABLE|OPENCONTAINER)
 
-#undef PLASTIC_BREAK_PROBABILITY
+//#undef PLASTIC_BREAK_PROBABILITY
 
 /obj/item/knife/kitchen
 	name = "kitchen knife"

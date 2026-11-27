@@ -51,6 +51,9 @@
 /obj/machinery/oven/IsContainedAtomAccessible(atom/contained, atom/movable/user)
 	return ..() || istype(contained, /obj/item/plate/oven_tray)
 
+/obj/machinery/oven/proc/appears_active()
+	return !open && length(used_tray?.contents) && !(machine_stat & (BROKEN|NOPOWER))
+
 /obj/machinery/oven/update_icon_state()
 	if(appears_active())
 		icon_state = "[base_icon_state]_on"
@@ -74,6 +77,7 @@
 /obj/machinery/oven/process(delta_time)
 	if(!appears_active())
 		set_smoke_state(OVEN_SMOKE_STATE_NONE)
+		update_baking_audio()
 		update_appearance(UPDATE_ICON)
 		return
 
