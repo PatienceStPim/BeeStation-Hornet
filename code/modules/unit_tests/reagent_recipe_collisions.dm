@@ -1,7 +1,7 @@
 /datum/unit_test/reagent_recipe_collisions
 
 /datum/unit_test/reagent_recipe_collisions/Run()
-	build_chemical_reactions_list()
+	build_chemical_reactions_lists()
 
 	// Exclude soup from this test, they all have the same "reagents" just about
 	var/list/reactions_sans_soup = GLOB.chemical_reactions_list - subtypesof(/datum/chemical_reaction/food/soup)
