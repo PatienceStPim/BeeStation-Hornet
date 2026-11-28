@@ -79,6 +79,12 @@
 	if(!length(required_ingredients))
 		return
 
+	// This only happens if we're being instant reacted so let's just skip to what we really want
+	if(isnull(reaction))
+		testing("Soup reaction of type [type] instant reacted, cleaning up.")
+		clean_up(holder)
+		return
+
 	if(isnull(total_ingredient_max))
 		total_ingredient_max = 0
 		// We only need to calculate this once, effectively static per-type
@@ -152,9 +158,14 @@
 	var/obj/item/reagent_containers/cup/soup_pot/pot = holder.my_atom
 	if(!istype(pot))
 		CRASH("[pot ? "Non-pot atom" : "Null pot"]) made it to the end of the [type] reaction chain.")
-	reaction.data["ingredients"] = null
 
 	testing("Soup reaction finished with a total react volume of [react_vol] and [length(pot.added_ingredients)] ingredients. Cleaning up.")
+	clean_up(holder, reaction, react_vol)
+
+/datum/chemical_reaction/food/soup/proc/clean_up(datum/reagents/holder, datum/equilibrium/reaction, react_vol)
+	var/obj/item/reagent_containers/cup/soup_pot/pot = holder.my_atom
+
+	reaction?.data["ingredients"] = null
 
 	for(var/obj/item/ingredient as anything in pot.added_ingredients)
 		// Let's not mess with fireproof / indestructible items.
@@ -174,9 +185,19 @@
 		else
 			ingredient.AddElement(/datum/element/fried_item, 30)
 
-	LAZYNULL(pot.added_ingredients)
+	// Spawning physical food results
+	if(resulting_food_path)
+		var/obj/item/created = new resulting_food_path(get_turf(pot))
+		created.pixel_y += 8
+		BLACKBOX_LOG_FOOD_MADE(created)
+	else
+		var/results_length = length(results)
+		var/datum/reagent/reagent = results[results_length]
+		if(reagent)
+			BLACKBOX_LOG_FOOD_MADE(initial(reagent.name))
+	// Anything left in the ingredient list will get dumped out
+	pot.dump_ingredients(get_turf(pot))
 	// Blackbox log the chemical reaction used, to account for soup reaction that don't produce typical results
-	BLACKBOX_LOG_FOOD_MADE(type)
 
 /datum/chemical_reaction/food/soup/proc/transfer_ingredient_reagents(obj/item/ingredient, datum/reagents/holder, amount)
 	var/datum/reagents/ingredient_pool = ingredient.reagents
@@ -1190,4 +1211,3 @@
 		/datum/reagent/consumable/nutriment/protein = 4,
 		/datum/reagent/consumable/nutriment = 2,
 	)
-

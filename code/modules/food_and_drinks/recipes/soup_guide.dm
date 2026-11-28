@@ -107,7 +107,6 @@
 /datum/crafting_recipe/food/reaction/soup/electron
 	reaction = /datum/chemical_reaction/food/soup/electron
 
-
 /datum/crafting_recipe/food/reaction/soup/indian_curry
 	reaction = /datum/chemical_reaction/food/soup/indian_curry
 

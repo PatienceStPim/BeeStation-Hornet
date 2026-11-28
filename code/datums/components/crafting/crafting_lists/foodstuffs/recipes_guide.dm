@@ -471,21 +471,6 @@
 	category = CAT_MISCFOOD
 	non_craftable = TRUE
 
-/datum/crafting_recipe/food/microwave/boiledegg
-	reqs = list(/obj/item/food/egg = 1)
-	result = /obj/item/food/boiledegg
-	category = CAT_EGG
-
-/datum/crafting_recipe/food/microwave/boiledrice
-	reqs = list(/obj/item/food/uncooked_rice = 1)
-	result = /obj/item/food/boiledrice
-	category = CAT_SALAD
-
-/datum/crafting_recipe/food/microwave/boiledspaghetti
-	reqs = list(/obj/item/food/spaghetti/raw = 1)
-	result = /obj/item/food/spaghetti/boiledspaghetti
-	category = CAT_SPAGHETTI
-
 /datum/crafting_recipe/food/microwave/onionrings
 	reqs = list(/obj/item/food/onion_slice = 1)
 	result = /obj/item/food/onionrings
@@ -565,3 +550,19 @@
 /datum/crafting_recipe/food/drying/no_raisin/healthy
 	reqs = list(/obj/item/food/grown/grapes = 1)
 	result = /obj/item/food/no_raisin/healthy
+
+//Machinery: Stove
+/datum/crafting_recipe/food/microwave/boiledegg
+	reqs = list(/obj/item/food/egg = 1)
+	result = /obj/item/food/boiledegg
+	category = CAT_EGG
+
+/datum/crafting_recipe/food/microwave/boiledrice
+	reqs = list(/obj/item/food/uncooked_rice = 1)
+	result = /obj/item/food/boiledrice
+	category = CAT_SALAD
+
+/datum/crafting_recipe/food/reaction/soup/boiledspaghetti
+	reaction = /datum/chemical_reaction/food/soup/boiledspaghetti
+	result = /obj/item/food/spaghetti/boiledspaghetti
+	category = CAT_SPAGHETTI

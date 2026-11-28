@@ -183,6 +183,7 @@
 		ingredient.pixel_x += rand(-4, 4)
 		ingredient.pixel_y += rand(-4, 4)
 		ingredient.SpinAnimation(loops = 1)
+	LAZYNULL(added_ingredients)
 	update_appearance(UPDATE_OVERLAYS)
 
 /obj/item/reagent_containers/cup/soup_pot/update_overlays()
