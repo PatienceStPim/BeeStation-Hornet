@@ -471,6 +471,11 @@
 	category = CAT_MISCFOOD
 	non_craftable = TRUE
 
+/datum/crafting_recipe/food/microwave/boiledegg
+	reqs = list(/obj/item/food/egg = 1)
+	result = /obj/item/food/boiledegg
+	category = CAT_EGG
+
 /datum/crafting_recipe/food/microwave/onionrings
 	reqs = list(/obj/item/food/onion_slice = 1)
 	result = /obj/item/food/onionrings
@@ -552,13 +557,8 @@
 	result = /obj/item/food/no_raisin/healthy
 
 //Machinery: Stove
-/datum/crafting_recipe/food/microwave/boiledegg
-	reqs = list(/obj/item/food/egg = 1)
-	result = /obj/item/food/boiledegg
-	category = CAT_EGG
-
-/datum/crafting_recipe/food/microwave/boiledrice
-	reqs = list(/obj/item/food/uncooked_rice = 1)
+/datum/crafting_recipe/food/reaction/soup/boiledrice
+	reaction = /datum/chemical_reaction/food/soup/boiledrice
 	result = /obj/item/food/boiledrice
 	category = CAT_SALAD
 
