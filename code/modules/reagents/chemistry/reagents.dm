@@ -72,13 +72,6 @@
 	///The default reagent container for the reagent, used for icon generation
 	var/obj/default_container = /obj/item/reagent_containers/cup/bottle
 
-	/// Icon for fallback item displayed in a tourist's thought bubble for if this reagent had no associated glass_style datum.
-	var/fallback_icon
-	/// Icon state for fallback item displayed in a tourist's thought bubble for if this reagent had no associated glass_style datum.
-	var/fallback_icon_state
-	/// When ordered in a restaurant, what custom order do we create?
-	var/restaurant_order = /datum/custom_order/reagent/drink
-
 /// This should only be called by the holder, so it's already handled clearing its references
 /datum/reagent/Destroy()
 	. = ..()

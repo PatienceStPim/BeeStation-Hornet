@@ -159,7 +159,7 @@
 		/obj/item/food/benedict,
 		/obj/item/food/cornedbeef,
 		/obj/item/reagent_containers/cup/bowl/soup/meatball_soup,
-		/obj/item/reagent_containers/cup/bowl/soup/monkeysdelight,
+		/obj/item/reagent_containers/cup/bowl/soup/monkey,
 		/obj/item/reagent_containers/cup/bowl/soup/stew,
 		/obj/item/reagent_containers/cup/bowl/soup/hotchili,
 		/obj/item/food/burrito,

@@ -34,8 +34,7 @@
 	volume = 200
 	possible_transfer_amounts = list(20, 50, 100, 200)
 	amount_per_transfer_from_this = 50
-	//amount_list_position = 2
-	//reagent_flags = REFILLABLE | DRAINABLE
+	initial_reagent_flags = REFILLABLE | DRAINABLE
 	custom_materials = list(/datum/material/iron = 5000)
 	w_class = WEIGHT_CLASS_BULKY
 	custom_price = 10
@@ -107,8 +106,8 @@
 	else
 		examine_list += "Nothing."
 
-	//if(reagents.is_reacting)
-		//examine_list += span_warning("It is currently mixing!")
+	if(reagents.is_reacting)
+		examine_list += span_warning("It is currently mixing!")
 
 	return STOP_GENERIC_REAGENT_EXAMINE
 

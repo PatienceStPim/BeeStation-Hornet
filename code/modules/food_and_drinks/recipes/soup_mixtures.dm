@@ -7,9 +7,6 @@
 	nutriment_factor = 12 * REAGENTS_METABOLISM // Slightly less to that of nutriment as soups will come with nutriments in tow
 	//burning_temperature = 520
 	default_container = /obj/item/reagent_containers/cup/bowl
-	glass_price = FOOD_PRICE_CHEAP
-	fallback_icon = 'icons/obj/food/soupsalad.dmi'
-	fallback_icon_state = "bowl"
 
 /**
  * ## Soup base chemical reaction.
@@ -23,6 +20,9 @@
  */
 /datum/chemical_reaction/food/soup
 	required_temp = 450
+	optimal_temp = 480
+	overheat_temp = SOUP_BURN_TEMP
+	thermic_constant = 10
 	required_reagents = null
 	mob_react = FALSE
 	required_other = TRUE
@@ -74,7 +74,7 @@
 			return FALSE
 	return TRUE
 
-/datum/chemical_reaction/food/soup/on_reaction(datum/reagents/holder, created_volume)
+/datum/chemical_reaction/food/soup/on_reaction(datum/reagents/holder, datum/equilibrium/reaction,created_volume)
 	if(!length(required_ingredients))
 		return
 
@@ -97,7 +97,7 @@
 
 	testing("Soup reaction started of type [type]! [length(pot.added_ingredients)] inside.")
 
-/datum/chemical_reaction/food/soup/reaction_step(datum/reagents/holder, step_reaction_vol)
+/datum/chemical_reaction/food/soup/reaction_step(datum/reagents/holder, datum/equilibrium/reaction, delta_t, step_reaction_vol)
 	if(!length(required_ingredients))
 		return
 
@@ -115,7 +115,7 @@
 	// If it is still correct it will restart shortly.
 	if(num_current_ingredients < num_cached_ingredients)
 		testing("Soup reaction ended due to losing ingredients.")
-		//return END_REACTION
+		return END_REACTION
 
 	// An ingredient was added mid mix.
 	// Throw it in the ingredients list
@@ -132,7 +132,7 @@
 		// An ingredient has gone missing, stop the reaction
 		if(QDELETED(ingredient) || ingredient.loc != holder.my_atom)
 			testing("Soup reaction ended due to having an invalid ingredient present.")
-			//eturn END_REACTION
+			return END_REACTION
 
 		// Don't add any more reagents if we've boiled over
 		if(reaction.data["boiled_over"])
@@ -146,7 +146,7 @@
 			boil_over(holder)
 			reaction.data["boiled_over"] = TRUE
 
-/datum/chemical_reaction/food/soup/reaction_finish(datum/reagents/holder, react_vol)
+/datum/chemical_reaction/food/soup/reaction_finish(datum/reagents/holder, datum/equilibrium/reaction,react_vol)
 	. = ..()
 	var/obj/item/reagent_containers/cup/soup_pot/pot = holder.my_atom
 	if(!istype(pot))
@@ -256,9 +256,9 @@
 /// or you simply aren't following a recipe. So it'll just combine
 /datum/chemical_reaction/food/soup/custom
 	required_temp = SOUP_BURN_TEMP + 40 // Only done if it's been burning for a little bit
-	//optimal_temp = SOUP_BURN_TEMP + 50
-	//overheat_temp = SOUP_BURN_TEMP + 60
-	//thermic_constant = 0
+	optimal_temp = SOUP_BURN_TEMP + 50
+	overheat_temp = SOUP_BURN_TEMP + 60
+	thermic_constant = 0
 	mix_message = span_warning("You smell something gross coming from the pot of soup.")
 	required_reagents = list(/datum/reagent/water = 30)
 	results = list(/datum/reagent/water = 10)
@@ -269,8 +269,8 @@
 	var/obj/item/reagent_containers/cup/soup_pot/pot = holder.my_atom
 	if(!istype(pot))
 		return FALSE // Not a pot
-	//if(holder.is_reacting)
-		//return FALSE // Another soup is being made
+	if(holder.is_reacting)
+		return FALSE // Another soup is being made
 	if(length(pot.added_ingredients) <= 3)
 		return FALSE // Not a lot here to go off of
 	return TRUE
@@ -280,7 +280,6 @@
 	name = "Meatball Soup"
 	description = "You've got balls kid, BALLS!"
 	data = list("meat" = 1)
-	glass_price = FOOD_PRICE_NORMAL
 	color = "#FFFDCF"
 
 /datum/glass_style/has_foodtype/soup/meatball_soup
@@ -308,7 +307,6 @@
 	name = "Vegetable Soup"
 	description = "A true vegan meal."
 	data = list("vegetables" = 1)
-	glass_price = FOOD_PRICE_NORMAL
 	color = "#FAA810"
 
 /datum/glass_style/has_foodtype/soup/vegetable_soup
@@ -334,7 +332,6 @@
 	name = "Nettle Soup"
 	description = "To think, the botanist would've beat you to death with one of these."
 	data = list("nettles" = 1)
-	glass_price = FOOD_PRICE_NORMAL
 	color = "#C1E212"
 
 /datum/glass_style/has_foodtype/soup/nettle
@@ -390,7 +387,6 @@
 	name = "Hot Chili"
 	description = "A five alarm Texan Chili!"
 	data = list("hot peppers" = 1)
-	glass_price = FOOD_PRICE_NORMAL
 	color = "#E23D12"
 
 /datum/glass_style/has_foodtype/soup/hotchili
@@ -426,7 +422,6 @@
 	name = "Cold Chili"
 	description = "This slush is barely a liquid!"
 	data = list("tomato" = 1, "mint" = 1)
-	glass_price = FOOD_PRICE_NORMAL
 	color = "#3861C2"
 
 /datum/glass_style/has_foodtype/soup/coldchili
@@ -460,7 +455,6 @@
 		"kind of funny" = 2,
 		"someone's parents" = 2,
 	)
-	glass_price = FOOD_PRICE_EXOTIC
 	color = "#FF0000"
 
 /datum/glass_style/has_foodtype/soup/clownchili
@@ -573,7 +567,6 @@
 	name = "Miso Soup"
 	description = "The universes best soup! Yum!!!"
 	data = list("miso" = 1)
-	glass_price = FOOD_PRICE_NORMAL
 	color = "#E2BD12"
 
 /datum/glass_style/has_foodtype/soup/miso
@@ -625,7 +618,6 @@
 	name = "Slime Soup"
 	description = "If no water is available, you may substitute tears."
 	data = list("slime" = 1)
-	glass_price = FOOD_PRICE_NORMAL
 	color = "#41C0C0"
 
 /datum/glass_style/has_foodtype/soup/slime
@@ -739,7 +731,6 @@
 	name = "Monkey's Delight"
 	description = "A delicious soup with dumplings and hunks of monkey meat simmered to perfection, in a broth that tastes faintly of bananas."
 	data = list("the jungle" = 1, "banana" = 1)
-	glass_price = FOOD_PRICE_NORMAL
 	color = "#4C2A18"
 
 /datum/glass_style/has_foodtype/soup/monkey
@@ -841,7 +832,6 @@
 	name = "Stew"
 	description = "A nice and warm stew. Healthy and strong."
 	data = list("tomato" = 1, "carrot" = 1)
-	glass_price = FOOD_PRICE_NORMAL
 	color = "#EB7C82"
 
 /datum/glass_style/has_foodtype/soup/stew
@@ -951,7 +941,6 @@
 	name = "Bisque"
 	description = "A classic entree from Space-France."
 	data = list("creamy texture" = 1, "crab" = 4)
-	glass_price = FOOD_PRICE_EXOTIC
 	color = "#C8682F"
 
 /datum/glass_style/has_foodtype/soup/bisque
@@ -977,7 +966,6 @@
 	name = "Bungo Curry"
 	description = "A spicy vegetable curry made with the humble bungo fruit, Exotic!"
 	data = list("bungo" = 2, "hot curry" = 4, "tropical sweetness" = 1)
-	glass_price = FOOD_PRICE_NORMAL
 	color = "#E6BC32"
 
 /datum/glass_style/has_foodtype/soup/bungo
@@ -1006,7 +994,6 @@
 	name = "Electron Soup"
 	description = "A gastronomic curiosity of ethereal origin. It is famed for the minature weather system formed over a properly prepared soup."
 	data = list("mushroom" = 1, "electrons" = 4)
-	glass_price = FOOD_PRICE_EXOTIC
 	color = "#E60040"
 
 /datum/glass_style/has_foodtype/soup/electrons
@@ -1035,7 +1022,6 @@
 	name = "Indian Chicken Curry"
 	description = "A mild, creamy curry from the old subcontinent. Liked by the Space-British, because it reminds them of the Raj."
 	data = list("chicken" = 2, "creamy curry" = 4, "earthy heat" = 1)
-	glass_price = FOOD_PRICE_NORMAL
 	color = "#BB2D1A"
 
 /datum/glass_style/has_foodtype/soup/indian_curry
