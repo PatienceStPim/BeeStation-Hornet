@@ -29,6 +29,7 @@
 	required_container = /obj/item/reagent_containers/cup/soup_pot
 	mix_message = "You smell something good coming from the steaming pot of soup."
 	reaction_tags = REACTION_TAG_FOOD
+	reaction_flags = NONE
 
 	// General soup guideline:
 	// - Soups should produce 60-90 units (3-4 servings)
@@ -146,7 +147,7 @@
 			boil_over(holder)
 			reaction.data["boiled_over"] = TRUE
 
-/datum/chemical_reaction/food/soup/reaction_finish(datum/reagents/holder, datum/equilibrium/reaction,react_vol)
+/datum/chemical_reaction/food/soup/reaction_finish(datum/reagents/holder, datum/equilibrium/reaction, react_vol)
 	. = ..()
 	var/obj/item/reagent_containers/cup/soup_pot/pot = holder.my_atom
 	if(!istype(pot))

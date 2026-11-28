@@ -154,13 +154,13 @@
 	var/mutable_appearance/flames = mutable_appearance(real_parent.icon, "[real_parent.base_icon_state]_on_flame", alpha = real_parent.alpha)
 	flames.color = flame_color
 	overlays += flames
-	overlays += emissive_appearance(real_parent.icon, "[real_parent.base_icon_state]_on_flame", real_parent, alpha = real_parent.alpha)
+	overlays += emissive_appearance(real_parent.icon, "[real_parent.base_icon_state]_on_flame", real_parent.layer, alpha = real_parent.alpha)
 
 	// A green light that shows it's active
 	var/mutable_appearance/light = mutable_appearance(real_parent.icon, "[real_parent.base_icon_state]_on_overlay", alpha = real_parent.alpha)
 	light.color = "#00ff00"
 	overlays += light
-	overlays += emissive_appearance(real_parent.icon, "[real_parent.base_icon_state]_on_overlay", real_parent, alpha = real_parent.alpha)
+	overlays += emissive_appearance(real_parent.icon, "[real_parent.base_icon_state]_on_overlay", real_parent.layer, alpha = real_parent.alpha)
 
 
 /datum/component/stove/proc/on_refresh_parts(obj/machinery/source)
@@ -175,24 +175,24 @@
 /datum/component/stove/proc/add_container(obj/item/new_container, mob/user)
 	var/obj/real_parent = parent
 	real_parent.vis_contents += new_container
-	//new_container.flags_1 |= IS_ONTOP_1
 	new_container.vis_flags |= VIS_INHERIT_PLANE
+	ADD_TRAIT(new_container, TRAIT_SKIP_BASIC_REACH_CHECK, REF(src))
 
 	container = new_container
 	container.pixel_x = container_x
 	container.pixel_y = container_y
 
+	RegisterSignal(container.reagents, COMSIG_REAGENTS_TEMP_CHANGE, PROC_REF(update_smoke_type))
 	update_smoke_type()
-	//RegisterSignal(container.reagents, COMSIG_REAGENTS_TEMP_CHANGE, PROC_REF(update_smoke_type))
 	real_parent.update_appearance(UPDATE_OVERLAYS)
 
 /datum/component/stove/proc/remove_container()
 	var/obj/real_parent = parent
-	//container.flags_1 &= ~IS_ONTOP_1
 	container.vis_flags &= ~VIS_INHERIT_PLANE
 	real_parent.vis_contents -= container
+	REMOVE_TRAIT(container, TRAIT_SKIP_BASIC_REACH_CHECK, REF(src))
 
-	//UnregisterSignal(container.reagents, COMSIG_REAGENTS_TEMP_CHANGE)
+	UnregisterSignal(container.reagents, COMSIG_REAGENTS_TEMP_CHANGE)
 
 	container.pixel_x = container.base_pixel_x
 	container.pixel_y = container.base_pixel_y
@@ -223,7 +223,7 @@
 				return
 			// this gets badly murdered by sidemap
 			soup_smoke = new(parent, particle_type)
-			soup_smoke.set_particle_position(list(container_x, round(world.icon_size * 0.66), 0))
+			soup_smoke.set_particle_position(container_x, round(world.icon_size * 0.66), 0)
 		return
 
 	QDEL_NULL(soup_smoke)

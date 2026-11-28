@@ -298,6 +298,7 @@
 	icon_state = "mushroom_bowl"
 	fill_icon_state = "fullbowl"
 
-///obj/item/reagent_containers/cup/bowl/mushroom_bowl/update_icon_state()
-	//if(!reagents.total_volume)
-		//icon_state = "mushroom_bowl"
+/obj/item/reagent_containers/cup/bowl/mushroom_bowl/update_icon_state()
+	if(!reagents.total_volume)
+		icon_state = "mushroom_bowl"
+	return ..()

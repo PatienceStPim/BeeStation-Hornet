@@ -2,6 +2,7 @@
  * Contains:
  *		Fork
  *		Spoon
+ *		Ladle
  *		Kitchen knives
  *		Ritual Knife
  *		Butcher's cleaver
@@ -116,7 +117,7 @@
 		)
 
 	playsound(target_mob, 'sound/items/drink.ogg', rand(10,50), vary = TRUE)
-	reagents.trans_to(target_mob, spoon_sip_size)
+	reagents.trans_to(target_mob, spoon_sip_size, methods = INGEST)
 	return TRUE
 
 /obj/item/kitchen/spoon/pre_attack(atom/attacked_atom, mob/living/user, params)
@@ -159,21 +160,9 @@
 	update_appearance(UPDATE_OVERLAYS)
 	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
-/obj/item/kitchen/spoon/plastic
-	name = "plastic spoon"
-	icon_state = "plastic_spoon"
-	force = 0
-	custom_materials = list(/datum/material/plastic=120)
-	toolspeed = 75 // The plastic spoon takes 5 minutes to dig through a single mineral turf... It's one, continuous, breakable, do_after...
-	custom_price = 5
-
 /datum/armor/kitchen_spoon
 	fire = 50
 	acid = 30
-
-/obj/item/kitchen/spoon/plastic/Initialize(mapload)
-	. = ..()
-	//AddElement(/datum/element/easily_fragmented, PLASTIC_BREAK_PROBABILITY)
 
 /obj/item/kitchen/spoon/soup_ladle
 	name = "ladle"
@@ -187,8 +176,6 @@
 /obj/item/kitchen/spoon/soup_ladle/Initialize(mapload)
 	. = ..()
 	create_reagents(SOUP_SERVING_SIZE + 5, INJECTABLE|OPENCONTAINER)
-
-//#undef PLASTIC_BREAK_PROBABILITY
 
 /obj/item/knife/kitchen
 	name = "kitchen knife"
