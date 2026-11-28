@@ -69,9 +69,9 @@
 		. += door_overlay
 		used_tray?.invisibility = 0
 	else
-		. += mutable_appearance(icon, "oven_lid_closed")
+		. += mutable_appearance(icon, "[base_icon_state]_lid_closed")
 		if(used_tray?.contents.len)
-			. += emissive_appearance(icon, "oven_light_mask", alpha = src.alpha)
+			. += emissive_appearance(icon, "[base_icon_state]_light_mask", alpha = src.alpha)
 		used_tray?.invisibility = 50
 
 /obj/machinery/oven/process(delta_time)
@@ -213,23 +213,6 @@
 /obj/machinery/oven/wrench_act(mob/living/user, obj/item/I)
 	default_unfasten_wrench(user, I, 2 SECONDS)
 	return ITEM_INTERACT_SUCCESS
-
-/obj/machinery/oven/range
-	name = "range"
-	desc = "And Oven AND a Stove? I guess that's why it's got range!"
-	icon_state = "range_off"
-	base_icon_state = "range"
-	pass_flags_self = PASSMACHINE|PASSTABLE|LETPASSTHROW // Like the griddle, short
-	active_power_usage = BASE_MACHINE_ACTIVE_CONSUMPTION * 1.2
-	circuit = /obj/item/circuitboard/machine/range
-
-/obj/machinery/oven/range/Initialize(mapload)
-	. = ..()
-	var/obj/item/reagent_containers/cup/soup_pot/mapload_container
-	if(mapload)
-		mapload_container = new(loc)
-
-	AddComponent(/datum/component/stove, container_x = -6, container_y = 14, spawn_container = mapload_container)
 
 /obj/machinery/oven/range
 	name = "range"
