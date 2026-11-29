@@ -168,7 +168,7 @@
 	initial_reagent_flags = OPENCONTAINER
 	custom_materials = list(/datum/material/glass = 500)
 	w_class = WEIGHT_CLASS_NORMAL
-	custom_price = 10
+	custom_price = 5
 	fill_icon_thresholds = list(0)
 	fill_icon_state = "fullbowl"
 	label_icon = 'icons/obj/food/soupsalad.dmi'

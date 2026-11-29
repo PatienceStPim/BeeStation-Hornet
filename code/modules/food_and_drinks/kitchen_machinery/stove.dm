@@ -55,7 +55,6 @@
 	else if(can_add_ingredient(context.held_item))
 		context.add_left_click_item_action("Add ingredient", /obj/item)
 
-
 /obj/item/reagent_containers/cup/soup_pot/examine(mob/user)
 	. = ..()
 	. += span_notice("There's room for <b>[max_ingredients - LAZYLEN(added_ingredients)]</b> more ingredients \
