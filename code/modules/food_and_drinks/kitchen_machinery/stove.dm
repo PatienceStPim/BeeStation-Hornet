@@ -47,20 +47,7 @@
 
 /obj/item/reagent_containers/cup/soup_pot/Initialize(mapload, vol)
 	. = ..()
-	//RegisterSignal(reagents, COMSIG_REAGENTS_CLEAR_REAGENTS, PROC_REF(on_reagents_cleared))
 	RegisterSignal(src, COMSIG_PARENT_REAGENT_EXAMINE, PROC_REF(reagent_special_examine))
-	//register_context()
-
-//obj/item/reagent_containers/cup/soup_pot/add_context(atom/source, list/context, obj/item/held_item, mob/user)
-	//if(isnull(held_item))
-		//context[SCREENTIP_CONTEXT_RMB] = "Remove ingredient"
-		//return CONTEXTUAL_SCREENTIP_SET
-
-	//else if(can_add_ingredient(held_item))
-		//context[SCREENTIP_CONTEXT_LMB] = "Add ingredient"
-		//return CONTEXTUAL_SCREENTIP_SET
-
-	return NONE
 
 /obj/item/reagent_containers/cup/soup_pot/examine(mob/user)
 	. = ..()
@@ -165,11 +152,6 @@
 	if(HAS_TRAIT(ingredient, TRAIT_NO_STORAGE_INSERT))
 		return FALSE
 	return TRUE
-
-/obj/item/reagent_containers/cup/soup_pot/proc/on_reagents_cleared(datum/source, datum/reagent/changed)
-	SIGNAL_HANDLER
-
-	dump_ingredients()
 
 /obj/item/reagent_containers/cup/soup_pot/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum, do_splash)
 	. = ..()

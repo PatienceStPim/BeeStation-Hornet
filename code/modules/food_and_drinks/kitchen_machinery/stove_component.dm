@@ -42,12 +42,7 @@
 	RegisterSignal(parent, COMSIG_ATOM_EXITED, PROC_REF(on_exited))
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(on_overlay_update))
 	RegisterSignal(parent, COMSIG_OBJ_DECONSTRUCT, PROC_REF(on_deconstructed))
-	//RegisterSignal(parent, COMSIG_ATOM_REQUESTING_CONTEXT_FROM_ITEM, PROC_REF(on_requesting_context))
-	//RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
 	RegisterSignal(parent, COMSIG_MACHINERY_REFRESH_PARTS, PROC_REF(on_refresh_parts))
-
-	//var/obj/machinery/real_parent = parent
-	//real_parent.flags_1 |= HAS_CONTEXTUAL_SCREENTIPS_1
 
 /datum/component/stove/UnregisterFromParent()
 	if(!QDELING(parent))
@@ -60,10 +55,8 @@
 		COMSIG_ATOM_ATTACK_HAND_SECONDARY,
 		COMSIG_OBJ_DECONSTRUCT,
 		COMSIG_ATOM_EXITED,
-		//COMSIG_ATOM_REQUESTING_CONTEXT_FROM_ITEM,
 		COMSIG_ATOM_UPDATE_OVERLAYS,
 		COMSIG_ATOM_ATTACKBY,
-		COMSIG_ATOM_EXAMINE,
 		COMSIG_MACHINERY_REFRESH_PARTS,
 	))
 
@@ -120,7 +113,7 @@
 	if(!attacking_item.is_open_container())
 		return
 	if(!isnull(container))
-		to_chat(span_warning("You wouldn't dare try to cook two things on the same stove simultaneously. \
+		to_chat(user, span_warning("You wouldn't dare try to cook two things on the same stove simultaneously. \
 			What if it cross contaminates?"))
 		return COMPONENT_NO_AFTERATTACK
 
