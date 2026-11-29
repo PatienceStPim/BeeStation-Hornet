@@ -41,6 +41,11 @@
 	if(mapload)
 		add_tray_to_oven(new /obj/item/plate/oven_tray(src), silent = TRUE) //Start with a tray
 
+/obj/machinery/oven/add_context_self(datum/screentip_context/context, mob/user)
+	if(!context.held_item) //In case we are secretly a range
+		context.add_left_click_action((open ? "Close oven" : "Open oven"))
+	..()
+
 /obj/machinery/oven/Destroy()
 	used_tray?.invisibility = 0
 	QDEL_NULL(oven_loop)

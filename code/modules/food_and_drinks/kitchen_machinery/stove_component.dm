@@ -43,6 +43,7 @@
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(on_overlay_update))
 	RegisterSignal(parent, COMSIG_OBJ_DECONSTRUCT, PROC_REF(on_deconstructed))
 	RegisterSignal(parent, COMSIG_MACHINERY_REFRESH_PARTS, PROC_REF(on_refresh_parts))
+	RegisterSignal(parent, COMSIG_ATOM_ADD_CONTEXT, PROC_REF(on_requesting_context))
 
 /datum/component/stove/UnregisterFromParent()
 	if(!QDELING(parent))
@@ -58,7 +59,16 @@
 		COMSIG_ATOM_UPDATE_OVERLAYS,
 		COMSIG_ATOM_ATTACKBY,
 		COMSIG_MACHINERY_REFRESH_PARTS,
+		COMSIG_ATOM_ADD_CONTEXT
 	))
+
+/datum/component/stove/proc/on_requesting_context(datum/source, datum/screentip_context/context, mob/user)
+	SIGNAL_HANDLER
+
+	if(!context.held_item)
+		context.add_right_click_action(on ? "Turn off burners" : "Turn on burners")
+	else if(context.held_item.is_open_container())
+		context.add_left_click_item_action("Place onto stove", /obj/item/)
 
 /datum/component/stove/process(delta_time)
 	var/obj/machinery/real_parent = parent

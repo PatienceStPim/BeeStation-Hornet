@@ -85,6 +85,13 @@
 	. = ..()
 	create_reagents(5, INJECTABLE|OPENCONTAINER|DUNKABLE)
 
+/obj/item/kitchen/spoon/add_context_interaction(datum/screentip_context/context, mob/user, atom/target)
+	if(target.is_open_container())
+		context.add_left_click_item_action("Empty spoonful", /obj/item/kitchen/spoon)
+		context.add_right_click_item_action("Grab spoonful", /obj/item/kitchen/spoon)
+	if(isliving(target) && reagents.total_volume > 0)
+		context.add_left_click_item_action(target == user ? "Taste spoonful" : "Give spoonful", /obj/item/kitchen/spoon)
+
 /obj/item/kitchen/spoon/update_overlays()
 	. = ..()
 	if(reagents.total_volume <= 0)

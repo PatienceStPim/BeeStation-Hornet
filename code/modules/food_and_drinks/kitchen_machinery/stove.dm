@@ -49,6 +49,13 @@
 	. = ..()
 	RegisterSignal(src, COMSIG_PARENT_REAGENT_EXAMINE, PROC_REF(reagent_special_examine))
 
+/obj/item/reagent_containers/cup/soup_pot/add_context_self(datum/screentip_context/context, mob/user)
+	if(!context.held_item)
+		context.add_right_click_action("Remove ingredient")
+	else if(can_add_ingredient(context.held_item))
+		context.add_left_click_item_action("Add ingredient", /obj/item)
+
+
 /obj/item/reagent_containers/cup/soup_pot/examine(mob/user)
 	. = ..()
 	. += span_notice("There's room for <b>[max_ingredients - LAZYLEN(added_ingredients)]</b> more ingredients \
