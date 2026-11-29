@@ -134,11 +134,6 @@
 	reaction = /datum/chemical_reaction/food/pancakebatter
 	category = CAT_BREAD
 
-/datum/crafting_recipe/food/reaction/uncooked_rice
-	result = /obj/item/food/uncooked_rice
-	reaction = /datum/chemical_reaction/food/uncooked_rice
-	category = CAT_SALAD
-
 /datum/crafting_recipe/food/reaction/bbqsauce
 	result = /datum/reagent/consumable/bbqsauce
 	reaction = /datum/chemical_reaction/food/bbqsauce
@@ -558,7 +553,7 @@
 
 //Machinery: Stove
 /datum/crafting_recipe/food/reaction/soup/boiledrice
-	reaction = /datum/chemical_reaction/food/soup/boiledrice
+	reaction = /datum/chemical_reaction/food/boiledrice
 	result = /obj/item/food/boiledrice
 	category = CAT_SALAD
 

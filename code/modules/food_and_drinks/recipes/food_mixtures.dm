@@ -128,11 +128,17 @@
 	results = list(/datum/reagent/consumable/pancakebatter = 15)
 	required_reagents = list(/datum/reagent/consumable/eggyolk = 6, /datum/reagent/consumable/eggwhite = 12, /datum/reagent/consumable/milk = 10, /datum/reagent/consumable/flour = 5)
 
-/datum/chemical_reaction/food/uncooked_rice
-	name = "Uncooked Rice"
-	required_reagents = list(/datum/reagent/consumable/rice = 10, /datum/reagent/water = 10)
-	mix_message = "The rice absorbs the water."
-	resulting_food_path = /obj/item/food/uncooked_rice
+/datum/chemical_reaction/food/boiledrice
+	name = "Boiled Rice"
+	required_reagents = list(/datum/reagent/water = 25, /datum/reagent/consumable/rice = 10)
+	mix_message = "The rice absorbs the water and becomes soft."
+	required_temp = 450
+
+/datum/chemical_reaction/food/boiledrice/on_reaction(datum/reagents/holder, datum/equilibrium/reaction, created_volume)
+	var/location = get_turf(holder.my_atom)
+	for(var/i in 1 to created_volume)
+		var/obj/item/created_rice = new /obj/item/food/boiledrice(location)
+		created_rice.pixel_y += 8 //Rice will only ever really be made at the stove and we want it to be next to the pot.
 
 /datum/chemical_reaction/food/bbqsauce
 	name = "BBQ Sauce"

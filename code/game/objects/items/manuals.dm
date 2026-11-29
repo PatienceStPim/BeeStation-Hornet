@@ -72,10 +72,10 @@
 				6u egg yolk + 12 egg white + 15u flour + 5u sugar for cake batter.<br>
 				Doughs can be transformed by using a knife and rolling pin.<br>
 				All doughs can be baked.<br>
-				<b>Soup pot:</b> Add water to it for soup preparation.<br>
+				<b>Soup pot:</b> Add water to it for soup preparation, or use it to make salad.<br>
 				<b>Meat:</b> Cook it on the griddle, process it into meatballs, slice it into cutlets with your knife, or use it raw.<br>
 				<b>Cheese:</b> Add 5u universal enzyme (catalyst) to milk and soy milk to prepare cheese (sliceable) and tofu.<br>
-				<b>Rice:</b> Mix rice with 25u water in a soup pot then cook it on the stove.
+				<b>Rice:</b> Mix 10u rice with 25u water in a soup pot and then cook it on the stove.
 				(Hint: More recipes can be found in the crafting tab!)
 
 				<h2>Custom food:</h2>

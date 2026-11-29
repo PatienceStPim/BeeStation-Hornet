@@ -91,24 +91,6 @@
 	foodtypes = FRUIT
 	crafting_complexity = FOOD_COMPLEXITY_3
 
-/obj/item/food/uncooked_rice
-	name = "uncooked rice"
-	desc = "A clump of raw rice."
-	icon_state = "uncooked_rice"
-	food_reagents = list(/datum/reagent/consumable/nutriment = 4)
-	tastes = list("rice" = 1)
-	foodtypes = GRAIN | RAW
-
-/datum/chemical_reaction/food/soup/boiledrice
-	required_ingredients = list(
-		/obj/item/food/uncooked_rice = 1
-	)
-	required_reagents = list(
-		/datum/reagent/water = 25
-	)
-	resulting_food_path = /obj/item/food/boiledrice
-	ingredient_reagent_multiplier = 0
-
 /obj/item/food/boiledrice
 	name = "boiled rice"
 	desc = "A steaming cup of boiled rice. A bit bland by itself, but the basis for something delicious..."
