@@ -16,7 +16,7 @@
 	. = ..()
 	UnregisterSignal(source, COMSIG_GLASS_DRANK)
 
-/datum/element/foodlike_drink/proc/on_drink(obj/item/reagent_containers/source, mob/living/drinker, mob/living/user)
+/datum/element/foodlike_drink/proc/on_drink(obj/item/reagent_containers/cup/source, mob/living/drinker, mob/living/user)
 	SIGNAL_HANDLER
 
 	if(drinker != user)
@@ -27,7 +27,7 @@
 
 	INVOKE_ASYNC(src, PROC_REF(continue_drinking), source, user)
 
-/datum/element/foodlike_drink/proc/continue_drinking(obj/item/reagent_containers/source, mob/living/user)
+/datum/element/foodlike_drink/proc/continue_drinking(obj/item/reagent_containers/cup/source, mob/living/user)
 	if(!do_after(
 		user = user,
 		delay = 1.25 SECONDS,
@@ -37,9 +37,9 @@
 	))
 		return
 
-	source.attack(user, user)
+	source.try_drink(user, user)
 
-/datum/element/foodlike_drink/proc/can_keep_drinking(obj/item/reagent_containers/source, mob/living/user)
+/datum/element/foodlike_drink/proc/can_keep_drinking(obj/item/reagent_containers/cup/source, mob/living/user)
 	if(QDELETED(source) || user.get_active_held_item() != source)
 		return FALSE
 	if(source.reagents.total_volume <= 0)
