@@ -2164,7 +2164,7 @@
 /obj/machinery/light/small{
 	dir = 1
 	},
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /turf/open/floor/iron/white/airless,
 /area/ruin/syndicate_lava_base/bar)
 "vz" = (
