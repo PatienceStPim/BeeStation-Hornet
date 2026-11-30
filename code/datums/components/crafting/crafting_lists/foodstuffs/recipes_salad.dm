@@ -32,18 +32,6 @@
 	)
 	category = CAT_SALAD
 
-/datum/crafting_recipe/food/monkeysdelight
-	name = "Monkeys delight"
-	result = /obj/item/food/bowled/monkeysdelight
-	reqs = list(
-		/datum/reagent/consumable/flour = 5,
-		/datum/reagent/consumable/sodiumchloride = 1,
-		/datum/reagent/consumable/blackpepper = 1,
-		/obj/item/reagent_containers/cup/bowl = 1,
-		/obj/item/food/monkeycube = 1,
-		/obj/item/food/grown/banana = 1
-	)
-	category = CAT_SALAD
 
 /datum/crafting_recipe/food/melonfruitbowl
 	name ="Melon fruit bowl"
