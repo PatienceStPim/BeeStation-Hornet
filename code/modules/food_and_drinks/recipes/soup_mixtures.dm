@@ -292,7 +292,7 @@
 		return FALSE // Not a pot
 	if(holder.is_reacting)
 		return FALSE // Another soup is being made
-	if(length(pot.added_ingredients) <= 3)
+	if(length(pot.added_ingredients) <= 2)
 		return FALSE // Not a lot here to go off of
 	return TRUE
 
