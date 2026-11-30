@@ -107,6 +107,10 @@
 	amount = 0 //no spread
 	slippery_foam = FALSE
 
+/obj/effect/particle_effect/foam/dirty/kill_foam()
+    new /obj/effect/decal/cleanable/dirt(get_turf(src))
+    ..()
+
 /obj/effect/particle_effect/foam/dissipating/Initialize(mapload)
 	. = ..()
 	z_flick("atmos_resin_chainreact_dissolving", src)
@@ -255,6 +259,9 @@
 
 /datum/effect_system/foam_spread/long
 	effect_type = /obj/effect/particle_effect/foam/long_life
+
+/datum/effect_system/foam_spread/dirty
+	effect_type = /obj/effect/particle_effect/foam/dirty
 
 /datum/effect_system/foam_spread/New()
 	..()

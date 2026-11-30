@@ -220,10 +220,9 @@
 	var/turf/below_pot = get_turf(pot)
 	below_pot.visible_message(span_warning("[pot] starts to boil over!"))
 	// Create a spread of dirty foam
-	//var/datum/effect_system/fluid_spread/foam/dirty/soup_mess = new()
-	//soup_mess.reagent_scale = 0.1 // (Just a little)
-	//soup_mess.set_up(range = 1, holder = pot, location = below_pot, carry = holder, stop_reactions = TRUE)
-	//soup_mess.start()
+	var/datum/effect_system/foam_spread/dirty/soup_mess = new()
+	soup_mess.set_up(amt = 1, loca = below_pot, carry = holder)
+	soup_mess.start()
 	// Loses a bit from the foam
 	for(var/datum/reagent/reagent as anything in holder.reagent_list)
 		reagent.volume = round(reagent.volume * 0.9, 0.05)
