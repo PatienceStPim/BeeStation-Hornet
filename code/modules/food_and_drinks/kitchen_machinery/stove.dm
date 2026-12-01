@@ -31,6 +31,8 @@
 	icon = 'icons/obj/kitchen.dmi'
 	icon_state = "pot"
 	base_icon_state = "pot"
+	pickup_sound = /datum/sound_effect/pot_pickup
+	drop_sound = /datum/sound_effect/pot_drop
 	volume = 200
 	possible_transfer_amounts = list(20, 50, 100, 200)
 	amount_per_transfer_from_this = 50
