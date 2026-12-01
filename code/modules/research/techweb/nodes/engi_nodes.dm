@@ -52,6 +52,7 @@
 		"sec_Islug",
 		"sec_rshot",
 		"sec_slug",
+		"soup_pot",
 		"tech_disk",
 		"titaniumglass",
 		"xenoa_labeler",
