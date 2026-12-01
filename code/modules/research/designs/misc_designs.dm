@@ -528,7 +528,6 @@
 /datum/design/soup_pot
 	name = "Soup Pot"
 	desc = "Gotta shove something in!"
-	id = "soup_pot"
 	build_type = AUTOLATHE | PROTOLATHE
 	materials = list(/datum/material/iron = 500)
 	build_path = /obj/item/reagent_containers/cup/soup_pot
