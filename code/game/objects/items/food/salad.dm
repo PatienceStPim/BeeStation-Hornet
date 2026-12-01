@@ -14,8 +14,8 @@
 	foodtypes = VEGETABLES
 	eatverbs = list("devour","nibble","gnaw","gobble","chomp") //who the fuck gnaws and devours on a salad
 	crafting_complexity = FOOD_COMPLEXITY_2
-	pickup_sound = "food_plate_pickup"
-	drop_sound = "food_plate_drop"
+	pickup_sound = /datum/sound_effect/food_plate_pickup
+	drop_sound = /datum/sound_effect/food_plate_drop
 
 /obj/item/food/salad/aesirsalad
 	name = "\improper Aesir salad"
