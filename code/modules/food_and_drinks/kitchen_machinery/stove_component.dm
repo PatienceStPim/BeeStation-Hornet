@@ -15,6 +15,8 @@
 	VAR_FINAL/obj/effect/abstract/particle_holder/soup_smoke
 	/// Typepath of particles to use for the particle holder.
 	VAR_FINAL/particle_type = /particles/smoke/steam/mild
+	/// Ref to our looping sound played when cooking
+	VAR_FINAL/datum/looping_sound/soup/soup_sound
 	/// The color of the flames around the burner.
 	var/flame_color = "#006eff"
 	/// Container's pixel x when placed on the stove
@@ -35,6 +37,12 @@
 	if(spawn_container)
 		spawn_container.forceMove(parent)
 		add_container(spawn_container)
+
+	soup_sound = new(parent)
+
+/datum/component/stove/Destroy()
+	QDEL_NULL(soup_sound)
+	return ..()
 
 /datum/component/stove/RegisterWithParent()
 	RegisterSignal(parent, COMSIG_ATOM_ATTACKBY, PROC_REF(on_attackby))
@@ -224,9 +232,11 @@
 			QDEL_NULL(soup_smoke)
 			if(isnull(particle_type))
 				return
+			soup_sound.start()
 			// this gets badly murdered by sidemap
 			soup_smoke = new(parent, particle_type)
 			soup_smoke.set_particle_position(container_x, round(world.icon_size * 0.66), 0)
 		return
 
 	QDEL_NULL(soup_smoke)
+	soup_sound?.stop()
