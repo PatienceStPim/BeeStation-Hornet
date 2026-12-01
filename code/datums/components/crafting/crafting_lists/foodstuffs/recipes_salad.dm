@@ -82,6 +82,27 @@
 	)
 	category = CAT_SALAD
 
+/datum/crafting_recipe/food/amanitajelly
+	name = "Amanita jelly"
+	result = /obj/item/food/salad/amanitajelly
+	reqs = list(
+		/datum/reagent/consumable/ethanol/vodka = 5,
+		/obj/item/reagent_containers/cup/bowl = 1,
+		/obj/item/food/grown/mushroom/amanita = 3
+	)
+	category = CAT_SOUP
+
+/datum/crafting_recipe/food/spacylibertyduff
+	name = "Spacy liberty duff"
+	result = /obj/item/food/salad/spacylibertyduff
+	reqs = list(
+		/datum/reagent/consumable/ethanol/vodka = 5,
+		/obj/item/reagent_containers/cup/bowl = 1,
+		/obj/item/food/grown/mushroom/libertycap = 3
+	)
+	category = CAT_SOUP
+
+
 //Peace go here
 
 //unfortuately, there's no peace.

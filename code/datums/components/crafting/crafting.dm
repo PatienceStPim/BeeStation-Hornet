@@ -449,7 +449,6 @@
 	data["recipes"] = list()
 	data["categories"] = list()
 	data["foodtypes"] = FOOD_FLAGS
-	data["foodtypes"] = FOOD_FLAGS
 
 	if(user.has_dna())
 		var/mob/living/carbon/carbon = user
@@ -461,12 +460,9 @@
 
 		if(recipe.category)
 			data["categories"] |= recipe.category
-		if(recipe.category)
-			data["categories"] |= recipe.category
 
 		// Materials
 		for(var/req in recipe.reqs)
-			material_occurences[req] += 1
 			material_occurences[req] += 1
 		for(var/req in recipe.chem_catalysts)
 			material_occurences[req] += 1
@@ -590,13 +586,9 @@
 			data["name"] = "[data["name"]] [recipe.result_amount]u"
 		data["desc"] = recipe.desc || initial(reagent.description)
 
-		data["desc"] = recipe.desc || initial(reagent.description)
-
 	else if(ispath(recipe.result, /obj/item/pipe))
 		var/obj/item/pipe/pipe_obj = recipe.result
 		var/obj/pipe_real = initial(pipe_obj.pipe_type)
-		data["desc"] = recipe.desc || initial(pipe_real.desc)
-
 		data["desc"] = recipe.desc || initial(pipe_real.desc)
 
 	else

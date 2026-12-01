@@ -182,7 +182,6 @@
 		for(var/datum/crafting_recipe/recipe as anything in recipe_list)
 			// Result
 			atom_list |= recipe.result
-			atom_list |= recipe.result
 			// Ingredients
 			for(var/atom/req_atom as anything in recipe.reqs)
 				atom_list |= req_atom

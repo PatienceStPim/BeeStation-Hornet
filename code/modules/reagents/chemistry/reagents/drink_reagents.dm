@@ -14,15 +14,12 @@
 	default_container = /obj/item/reagent_containers/cup/glass/bottle/juice/orangejuice
 
 /datum/glass_style/has_foodtype/drinking_glass/orangejuice
-/datum/glass_style/has_foodtype/drinking_glass/orangejuice
 	required_drink_type = /datum/reagent/consumable/orangejuice
 	name = "glass of orange juice"
 	desc = "Vitamins! Yay!"
 	icon_state = "glass_orange"
 	drink_type = FRUIT | BREAKFAST
-	drink_type = FRUIT | BREAKFAST
 
-/datum/glass_style/has_foodtype/juicebox/orangejuice
 /datum/glass_style/has_foodtype/juicebox/orangejuice
 	required_drink_type = /datum/reagent/consumable/orangejuice
 	name = "orange juice box"
@@ -1172,7 +1169,6 @@
 	name = "glass of hot cocoa"
 	desc = "A favorite winter drink to warm you up."
 	icon_state = "chocolateglass"
-	drink_type = SUGAR | DAIRY
 	drink_type = SUGAR | DAIRY
 
 /datum/reagent/consumable/hot_cocoa/on_mob_life(mob/living/carbon/affected_mob, delta_time, times_fired)

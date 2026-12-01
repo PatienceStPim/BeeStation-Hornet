@@ -133,5 +133,5 @@
 		/datum/reagent/water = 20,
 		/obj/item/reagent_containers/cup/bowl = 1
 	)
-	result= /obj/item/food/bowled/wish
+	result= /obj/item/food/salad/wish
 	category = CAT_SOUP

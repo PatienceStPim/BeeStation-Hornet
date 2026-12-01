@@ -4,7 +4,6 @@
 
 	if(!LAZYLEN(allowed_food)) //it's static so we only ever do this once
 		var/list/blocked = list(
-			/obj/item/food/bowled,
 			/obj/item/food/bread,
 			/obj/item/food/breadslice,
 			/obj/item/food/cake,

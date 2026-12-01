@@ -68,16 +68,16 @@
 	base_icon_state = "spoon"
 	w_class = WEIGHT_CLASS_TINY
 	obj_flags = CONDUCTS_ELECTRICITY
-	force = 2
-	throw_speed = 3
-	throw_range = 5
+	force = 5
+	throwforce = 0
 	attack_verb_simple = list("whack", "spoon", "tap")
 	attack_verb_continuous = list("whacks", "spoons", "taps")
 	armor_type = /datum/armor/kitchen_spoon
 	custom_materials = list(/datum/material/iron=80)
-	custom_price = 10
+	custom_price = 5
 	tool_behaviour = TOOL_MINING
 	toolspeed = 25 // Literally 25 times worse than the base pickaxe
+	obj_flags = CONDUCTS_ELECTRICITY
 
 	var/spoon_sip_size = 5
 
