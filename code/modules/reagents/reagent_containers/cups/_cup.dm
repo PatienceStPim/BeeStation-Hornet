@@ -488,8 +488,8 @@
 	custom_materials = list(/datum/material/glass = 500)
 	w_class = WEIGHT_CLASS_NORMAL
 	custom_price = 5
-	pickup_sound = "food_plate_pickup"
-	drop_sound = "food_plate_drop"
+	pickup_sound = /datum/sound_effect/food_plate_pickup
+	drop_sound = /datum/sound_effect/food_plate_drop
 	fill_icon_thresholds = list(0)
 	fill_icon_state = "fullbowl"
 	label_icon = 'icons/obj/food/soupsalad.dmi'

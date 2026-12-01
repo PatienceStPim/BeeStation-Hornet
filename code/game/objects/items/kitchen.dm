@@ -66,6 +66,8 @@
 	desc = "Just be careful your food doesn't melt the spoon first."
 	icon_state = "spoon"
 	base_icon_state = "spoon"
+	pickup_sound = /datum/sound_effect/cutlery_pickup
+	drop_sound = /datum/sound_effect/cutlery_drop
 	w_class = WEIGHT_CLASS_TINY
 	obj_flags = CONDUCTS_ELECTRICITY
 	force = 5
