@@ -486,7 +486,7 @@
 /datum/chemical_reaction/food/soup/clownchili
 	required_reagents = list(/datum/reagent/water = 50)
 	required_ingredients = list(
-		/obj/item/food/meat/cutlet = 2,
+		/obj/item/food/meat/cutlet = 1,
 		/obj/item/food/grown/chili = 1,
 		/obj/item/food/grown/tomato = 1,
 		/obj/item/clothing/shoes/clown_shoes = 1,
