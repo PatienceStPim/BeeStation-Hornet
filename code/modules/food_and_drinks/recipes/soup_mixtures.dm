@@ -219,9 +219,10 @@
 	var/obj/item/reagent_containers/cup/soup_pot/pot = holder.my_atom
 	var/turf/below_pot = get_turf(pot)
 	below_pot.visible_message(span_warning("[pot] starts to boil over!"))
+
 	// Create a spread of dirty foam
 	var/datum/effect_system/foam_spread/dirty/soup_mess = new()
-	soup_mess.set_up(amt = 1, loca = below_pot, carry = holder)
+	soup_mess.set_up(amt = 1, loca = below_pot, carry = holder, carry_amount = holder.total_volume * 0.1)
 	soup_mess.start()
 	// Loses a bit from the foam
 	for(var/datum/reagent/reagent as anything in holder.reagent_list)
