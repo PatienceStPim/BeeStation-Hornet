@@ -314,7 +314,7 @@
 /datum/chemical_reaction/food/soup/meatballsoup
 	required_reagents = list(/datum/reagent/water = 50)
 	required_ingredients = list(
-		/obj/item/food/meatball = 1,
+		/obj/item/food/raw_meatball = 1,
 		/obj/item/food/grown/carrot = 1,
 		/obj/item/food/grown/potato = 1,
 	)
@@ -396,7 +396,7 @@
 		/datum/reagent/consumable/soysauce = 5,
 	)
 	required_ingredients = list(
-		/obj/item/food/meat/cutlet/xeno = 2,
+		/obj/item/food/meat/rawcutlet/xeno = 2,
 	)
 	results = list(
 		/datum/reagent/consumable/nutriment/soup/wingfangchu = 30,
@@ -421,7 +421,7 @@
 /datum/chemical_reaction/food/soup/hotchili
 	required_reagents = list(/datum/reagent/water = 50)
 	required_ingredients = list(
-		/obj/item/food/meat/cutlet = 2,
+		/obj/item/food/meat/rawcutlet = 2,
 		/obj/item/food/grown/chili = 1,
 		/obj/item/food/grown/tomato = 1,
 	)
@@ -453,7 +453,7 @@
 /datum/chemical_reaction/food/soup/coldchili
 	required_reagents = list(/datum/reagent/water = 50)
 	required_ingredients = list(
-		/obj/item/food/meat/cutlet = 2,
+		/obj/item/food/meat/rawcutlet = 2,
 		/obj/item/food/grown/icepepper = 1,
 		/obj/item/food/grown/tomato = 1,
 	)
@@ -486,7 +486,7 @@
 /datum/chemical_reaction/food/soup/clownchili
 	required_reagents = list(/datum/reagent/water = 50)
 	required_ingredients = list(
-		/obj/item/food/meat/cutlet = 1,
+		/obj/item/food/meat/rawcutlet = 1,
 		/obj/item/food/grown/chili = 1,
 		/obj/item/food/grown/tomato = 1,
 		/obj/item/clothing/shoes/clown_shoes = 1,
@@ -869,7 +869,7 @@
 	required_reagents = list(/datum/reagent/water = 50)
 	required_ingredients = list(
 		/obj/item/food/grown/tomato = 1,
-		/obj/item/food/meat/cutlet = 3,
+		/obj/item/food/meat/rawcutlet = 3,
 		/obj/item/food/grown/potato = 1,
 		/obj/item/food/grown/carrot = 1,
 		/obj/item/food/grown/eggplant = 1,
@@ -974,7 +974,7 @@
 /datum/chemical_reaction/food/soup/bisque
 	required_reagents = list(/datum/reagent/water = 50)
 	required_ingredients = list(
-		/obj/item/food/meat/crab = 1,
+		/obj/item/food/meat/rawcrab = 1,
 		/obj/item/food/boiledrice = 1,
 	)
 	results = list(
@@ -1114,7 +1114,7 @@
 	)
 	required_ingredients = list(
 		/obj/item/food/boiledegg = 1,
-		/obj/item/food/meat/cutlet = 1,
+		/obj/item/food/meat/rawcutlet = 1,
 		/obj/item/food/grown/carrot = 1,
 		/obj/item/food/grown/onion = 1,
 	)
@@ -1204,7 +1204,7 @@
 		/obj/item/food/grown/corn = 1,
 		/obj/item/food/grown/potato = 1,
 		/obj/item/food/grown/carrot = 1,
-		/obj/item/food/meat/bacon = 1,
+		/obj/item/food/meat/rawbacon = 1,
 	)
 	results = list(
 		/datum/reagent/consumable/nutriment/soup/corn_chowder = 30,

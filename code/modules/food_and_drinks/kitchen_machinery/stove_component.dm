@@ -56,7 +56,7 @@
 /datum/component/stove/UnregisterFromParent()
 	if(!QDELING(parent))
 		var/obj/machinery/real_parent = parent
-		container.forceMove(real_parent.drop_location())
+		container?.forceMove(real_parent.drop_location())
 
 	QDEL_NULL(soup_smoke)
 
@@ -149,7 +149,7 @@
 /datum/component/stove/proc/on_deconstructed(obj/machinery/source)
 	SIGNAL_HANDLER
 
-	container.forceMove(source.drop_location())
+	container?.forceMove(source.drop_location())
 
 /datum/component/stove/proc/on_overlay_update(obj/machinery/source, list/overlays)
 	SIGNAL_HANDLER
